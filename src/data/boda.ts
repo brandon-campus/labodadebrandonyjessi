@@ -84,5 +84,8 @@ export const regalos = {
 
 export const fechaLimite = '21 de diciembre';
 
+// Valor del cubierto por persona (se informa al confirmar; los datos para transferir se mandan después por WhatsApp)
+export const cubierto = { ars: 30000, pen: 60 };
+
 // Hasta cuándo cuenta la cuenta regresiva: la ceremonia, hora de Argentina (UTC-3)
 export const momentoBoda = '2027-01-16T12:00:00-03:00';

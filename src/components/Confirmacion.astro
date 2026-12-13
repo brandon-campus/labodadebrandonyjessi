@@ -1,5 +1,6 @@
 ---
-import { whatsapp, fechaLimite } from '../data/boda';
+import { whatsapp, fechaLimite, cubierto } from '../data/boda';
+const ars = (n: number) => '$' + n.toLocaleString('es-AR');
 ---
 <section class="confirma" aria-label="Confirmá tu asistencia">
   <img class="deco e1" src="/img/vid_esq_crema.png" alt="">
@@ -10,6 +11,27 @@ import { whatsapp, fechaLimite } from '../data/boda';
       <label class="op"><input type="radio" name="asiste" value="no"> Lamentablemente no puedo asistir</label>
     </fieldset>
     <div class="campo"><label class="t" for="nom">Nombre y apellido</label><input class="tx" id="nom" type="text" autocomplete="name"></div>
+
+    <!-- Solo aparece si elige "Sí, confirmo" -->
+    <div class="solo-si" id="solo-si" data-ars={cubierto.ars} data-pen={cubierto.pen} inert>
+      <div class="solo-si-in">
+        <fieldset><legend>¿Cuántos van a venir, contándote?</legend>
+          <div class="cuantos">
+            {[1, 2, 3, 4, 5, 6].map((n) => (
+              <label><input type="radio" name="cuantos" value={n} checked={n === 1}><span>{n}</span></label>
+            ))}
+          </div>
+        </fieldset>
+        <div class="cubierto">
+          <p class="cubierto-t">Para reservar tu lugar</p>
+          <p>Para poder confirmar el salón y el menú de cada invitado, el cubierto tiene un valor de <b>{ars(cubierto.ars)} por persona</b> (S/ {cubierto.pen} si estás en Perú).</p>
+          <p class="cubierto-total" id="cubierto-total" aria-live="polite"></p>
+          <p class="cubierto-calma">No hace falta que hagas nada ahora: en unos días te escribimos por WhatsApp con los datos 🤍</p>
+          <label class="op entendido"><input type="checkbox" id="entendido"> Entendido, lo tengo en cuenta</label>
+        </div>
+      </div>
+    </div>
+
     <fieldset><legend>¿Necesitás traslado?</legend>
       <label class="op"><input type="radio" name="micro" value="Sí"> Sí, por favor</label>
       <label class="op"><input type="radio" name="micro" value="No"> No, gracias</label>
@@ -36,14 +58,48 @@ import { whatsapp, fechaLimite } from '../data/boda';
   const WA = f.dataset.wa;
   const v = (n: string) => (f.querySelector<HTMLInputElement>(`input[name=${n}]:checked`)?.value ?? '');
 
+  // --- Bloque del cubierto: se despliega al elegir "Sí, confirmo" ---
+  const soloSi = document.getElementById('solo-si') as HTMLElement;
+  const entendido = document.getElementById('entendido') as HTMLInputElement;
+  const totalEl = document.getElementById('cubierto-total') as HTMLElement;
+  const ARS = Number(soloSi.dataset.ars), PEN = Number(soloSi.dataset.pen);
+  const pesos = (n: number) => '$' + n.toLocaleString('es-AR');
+  const cuantos = () => Number(v('cuantos') || 1);
+
+  const actualizarTotal = () => {
+    const n = cuantos();
+    totalEl.textContent = n > 1 ? `Para ${n} personas: ${pesos(ARS * n)} · S/ ${PEN * n}` : '';
+  };
+  const mostrarSoloSi = () => {
+    const si = v('asiste') === 'si';
+    soloSi.classList.toggle('abierto', si);
+    soloSi.inert = !si;
+  };
+  f.querySelectorAll('input[name=asiste]').forEach((r) => r.addEventListener('change', mostrarSoloSi));
+  f.querySelectorAll('input[name=cuantos]').forEach((r) => r.addEventListener('change', actualizarTotal));
+  entendido.addEventListener('change', () => { if (entendido.checked) er.textContent = ''; });
+  mostrarSoloSi();
+  actualizarTotal();
+
   f.addEventListener('submit', (e) => {
     e.preventDefault();
     const nom = (document.getElementById('nom') as HTMLInputElement).value.trim();
     const a = v('asiste');
     if (!a || !nom) { er.textContent = 'Completá si venís y tu nombre y apellido.'; return; }
+    if (a === 'si' && !entendido.checked) {
+      er.textContent = 'Antes de enviar, marcá la casilla del cubierto 🤍';
+      entendido.focus();
+      return;
+    }
     er.textContent = '';
     const m = ['Hola! Soy ' + nom + '.'];
-    m.push(a === 'si' ? 'Confirmo mi asistencia.' : 'Lamentablemente no puedo asistir.');
+    if (a === 'si') {
+      const n = cuantos();
+      m.push('Confirmo mi asistencia.');
+      m.push(n === 1 ? 'Voy yo solamente.' : `Somos ${n} personas (contándome).`);
+    } else {
+      m.push('Lamentablemente no puedo asistir.');
+    }
     if (v('micro')) m.push('¿Necesito traslado?: ' + v('micro') + '.');
     const n = (document.getElementById('nota') as HTMLTextAreaElement).value.trim();
     if (n) m.push('Aclaración: ' + n);
@@ -66,7 +122,7 @@ import { whatsapp, fechaLimite } from '../data/boda';
     (document.getElementById('gracias-t') as HTMLElement).textContent =
       viene ? `¡Gracias, ${nombre}!` : `Gracias por avisarnos, ${nombre}`;
     (document.getElementById('gracias-txt') as HTMLElement).textContent = viene
-      ? 'Nos llena de alegría saber que vas a estar. Te esperamos el 16 de enero para celebrar juntos.'
+      ? 'Nos llena de alegría saber que vas a estar. En unos días te escribimos con los datos del cubierto. ¡Te esperamos el 16 de enero para celebrar juntos!'
       : 'Te vamos a extrañar mucho. Gracias por acompañarnos con tu cariño desde donde estés.';
     await suave(f, false);
     f.hidden = true;
@@ -138,6 +194,8 @@ import { whatsapp, fechaLimite } from '../data/boda';
 .confirma .op{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1rem;cursor:pointer}
 .confirma .op input{appearance:none;-webkit-appearance:none;flex:none;width:18px;height:18px;margin:0;border:1px solid var(--crema);border-radius:50%;background:transparent;display:grid;place-items:center;cursor:pointer}
 .confirma .op input:checked{background:var(--crema);box-shadow:inset 0 0 0 3px var(--terracota)}
+.confirma .op input[type=checkbox]{border-radius:4px}
+.confirma .op input[type=checkbox]:checked{box-shadow:none;background:var(--crema) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%238a4743' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/13px no-repeat}
 .confirma .op input:focus-visible,.confirma input.tx:focus-visible,.confirma textarea:focus-visible{outline:2px solid var(--crema);outline-offset:2px}
 /* margin-bottom reemplaza los estilos en línea del original en el input y el textarea */
 .confirma input.tx,.confirma textarea{width:100%;box-sizing:border-box;border:1px solid rgba(246,230,216,.9);border-radius:12px;background:rgba(248,239,230,.96);color:var(--tinta);font:inherit;font-size:1rem;padding:12px 14px;margin-bottom:18px}
@@ -146,6 +204,23 @@ import { whatsapp, fechaLimite } from '../data/boda';
 .confirma .nota{font-size:.82rem;opacity:.9;margin:16px 0 0;text-align:center;line-height:1.5}
 .confirma .err{color:#ffe3d6;font-size:.85rem;text-align:center;margin:10px 0 0;min-height:1.2em}
 .confirma .sub{font-size:.85rem;font-style:italic;opacity:.92;margin:4px 0 0;line-height:1.4}
+/* Bloque del cubierto (se despliega suave con la técnica de grid 0fr → 1fr) */
+.confirma .solo-si{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s cubic-bezier(.3,.7,.2,1),opacity .5s ease}
+.confirma .solo-si.abierto{grid-template-rows:1fr;opacity:1}
+.confirma .solo-si-in{overflow:hidden;min-height:0}
+.confirma .cuantos{display:flex;gap:8px;flex-wrap:wrap}
+.confirma .cuantos label{cursor:pointer}
+.confirma .cuantos input{position:absolute;opacity:0;width:1px;height:1px}
+.confirma .cuantos span{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(246,230,216,.75);border-radius:50%;font-family:var(--display);font-style:italic;font-size:1.3rem;line-height:1;transition:background .25s,color .25s}
+.confirma .cuantos input:checked+span{background:var(--crema);color:var(--terracota-oscuro)}
+.confirma .cuantos input:focus-visible+span{outline:2px solid var(--crema);outline-offset:2px}
+.confirma .cubierto{margin:0 0 18px;padding:16px 16px 14px;border:1px solid rgba(246,230,216,.5);border-radius:12px;background:rgba(96,48,44,.2);font-size:.9rem;line-height:1.55}
+.confirma .cubierto-t{font-family:var(--display);font-style:italic;font-size:1.35rem;line-height:1.1;margin-bottom:6px}
+.confirma .cubierto b{font-weight:700}
+.confirma .cubierto-total{font-style:italic;margin-top:6px}
+.confirma .cubierto-total:empty{display:none}
+.confirma .cubierto-calma{font-size:.84rem;opacity:.92;margin-top:8px}
+.confirma .op.entendido{margin:12px 0 0;font-size:.95rem}
 /* Agradecimiento */
 .confirma .gracias{max-width:330px;margin:0 auto;outline:none}
 .confirma .gracias[hidden]{display:none}
