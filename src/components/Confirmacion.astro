@@ -19,6 +19,13 @@ import { whatsapp, fechaLimite } from '../data/boda';
     <button class="btn" type="submit">Enviar por WhatsApp</button>
     <p class="err" id="err" role="alert"></p>
   </form>
+  <div class="gracias" id="gracias" tabindex="-1" hidden>
+    <img class="gracias-mono" src="/img/monograma_crema.svg" alt="" width="112" height="109">
+    <h3 class="gracias-t" id="gracias-t"></h3>
+    <p class="gracias-txt" id="gracias-txt"></p>
+    <p class="gracias-wa">Se abrió WhatsApp con tu mensaje listo: <b>no te olvides de tocar “Enviar”</b> para que nos llegue.</p>
+    <button class="gracias-volver" id="gracias-volver" type="button">Volver al formulario</button>
+  </div>
   <p class="nota">Vamos a tener en cuenta a quienes nos confirmen. Si no recibimos tu confirmación, entenderemos que no vas a poder acompañarnos.</p>
   <p class="limite"><span>Fecha límite</span>{fechaLimite}</p>
 </section>
@@ -41,7 +48,79 @@ import { whatsapp, fechaLimite } from '../data/boda';
     const n = (document.getElementById('nota') as HTMLTextAreaElement).value.trim();
     if (n) m.push('Aclaración: ' + n);
     window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(m.join('\n')), '_blank', 'noopener');
+    mostrarGracias(nom.split(/\s+/)[0], a === 'si');
   });
+
+  // --- Agradecimiento después de enviar ---
+  const gracias = document.getElementById('gracias') as HTMLElement;
+  const nota = document.querySelector('.confirma > .nota') as HTMLElement;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const suave = (el: HTMLElement, entra: boolean) => quieto ? Promise.resolve() :
+    el.animate(
+      entra ? [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }]
+            : [{ opacity: 1 }, { opacity: 0, transform: 'translateY(-8px)' }],
+      { duration: entra ? 800 : 350, easing: 'cubic-bezier(.2,.7,.2,1)' },
+    ).finished;
+
+  async function mostrarGracias(nombre: string, viene: boolean) {
+    (document.getElementById('gracias-t') as HTMLElement).textContent =
+      viene ? `¡Gracias, ${nombre}!` : `Gracias por avisarnos, ${nombre}`;
+    (document.getElementById('gracias-txt') as HTMLElement).textContent = viene
+      ? 'Nos llena de alegría saber que vas a estar. Te esperamos el 16 de enero para celebrar juntos.'
+      : 'Te vamos a extrañar mucho. Gracias por acompañarnos con tu cariño desde donde estés.';
+    await suave(f, false);
+    f.hidden = true;
+    nota.hidden = true;
+    gracias.hidden = false;
+    gracias.focus({ preventScroll: true });
+    gracias.scrollIntoView({ block: 'center', behavior: quieto ? 'auto' : 'smooth' });
+    suave(gracias, true);
+    if (viene && !quieto) {
+      // Si WhatsApp abrió en otra app, los pétalos esperan a que la persona vuelva
+      const lanzar = () => lluviaDePetalos(innerWidth / 2, innerHeight * 0.62);
+      if (document.hidden) document.addEventListener('visibilitychange', () => setTimeout(lanzar, 300), { once: true });
+      else setTimeout(lanzar, 350);
+    }
+  }
+
+  document.getElementById('gracias-volver')!.addEventListener('click', async () => {
+    await suave(gracias, false);
+    gracias.hidden = true;
+    f.hidden = false;
+    nota.hidden = false;
+    suave(f, true);
+    (document.getElementById('nom') as HTMLInputElement).focus({ preventScroll: true });
+  });
+
+  // Estallido de pétalos que suben desde el botón y caen girando
+  function lluviaDePetalos(x: number, y: number) {
+    const capa = document.createElement('div');
+    capa.className = 'lluvia';
+    capa.setAttribute('aria-hidden', 'true');
+    document.body.append(capa);
+    const colores = ['#fbe9e4', '#f3d2ca', '#ebc1b8', '#f6e6d8'];
+    const total = 30;
+    let vivos = total;
+    for (let i = 0; i < total; i++) {
+      const p = document.createElement('span');
+      const tam = 10 + Math.random() * 10;
+      p.style.cssText = `width:${tam}px;color:${colores[i % colores.length]}`;
+      p.innerHTML = '<svg viewBox="0 0 24 30"><path d="M12 3Q9 0 6 2C-1 9 1 24 12 29C23 24 25 9 18 2Q15 0 12 3Z" fill="currentColor"/></svg>';
+      capa.append(p);
+      const ang = (-90 + (Math.random() * 2 - 1) * 70) * Math.PI / 180;
+      const vel = 140 + Math.random() * 200;
+      const dx = Math.cos(ang) * vel, dy = Math.sin(ang) * vel;
+      const caida = 260 + Math.random() * 220;
+      const giro = (Math.random() > 0.5 ? 1 : -1) * (360 + Math.random() * 540);
+      p.animate([
+        { transform: `translate(${x}px,${y}px) rotate(0deg) scale(.4)`, opacity: 0 },
+        { transform: `translate(${x + dx * 0.6}px,${y + dy * 0.6}px) rotate(${giro * 0.3}deg) scale(1)`, opacity: 1, offset: 0.18 },
+        { transform: `translate(${x + dx}px,${y + dy}px) rotate(${giro * 0.55}deg) scale(1)`, opacity: 1, offset: 0.4 },
+        { transform: `translate(${x + dx * 1.25}px,${y + dy + caida}px) rotate(${giro}deg) scale(.9)`, opacity: 0 },
+      ], { duration: 2200 + Math.random() * 1200, delay: Math.random() * 150, easing: 'cubic-bezier(.25,.6,.35,1)', fill: 'both' })
+        .finished.then(() => { if (--vivos === 0) capa.remove(); });
+    }
+  }
 </script>
 
 <style is:global>
@@ -67,4 +146,19 @@ import { whatsapp, fechaLimite } from '../data/boda';
 .confirma .nota{font-size:.82rem;opacity:.9;margin:16px 0 0;text-align:center;line-height:1.5}
 .confirma .err{color:#ffe3d6;font-size:.85rem;text-align:center;margin:10px 0 0;min-height:1.2em}
 .confirma .sub{font-size:.85rem;font-style:italic;opacity:.92;margin:4px 0 0;line-height:1.4}
+/* Agradecimiento */
+.confirma .gracias{max-width:330px;margin:0 auto;outline:none}
+.confirma .gracias[hidden]{display:none}
+.gracias-mono{width:58px;height:auto;margin:0 auto 14px;opacity:.95}
+.gracias-t{font-family:var(--display);font-style:italic;font-weight:500;font-size:2.3rem;line-height:1.1;color:var(--crema)}
+.gracias-txt{font-size:1.02rem;line-height:1.55;margin-top:14px}
+.gracias-wa{margin-top:22px;padding:14px 16px;border:1px solid rgba(246,230,216,.55);border-radius:12px;background:rgba(96,48,44,.22);font-size:.86rem;line-height:1.5}
+.gracias-wa b{font-weight:700}
+.gracias-volver{margin-top:20px;background:none;border:0;padding:4px 2px;cursor:pointer;color:var(--crema);font:inherit;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;border-bottom:1px solid rgba(246,230,216,.6);opacity:.9}
+.gracias-volver:focus-visible{outline:2px solid var(--crema);outline-offset:3px}
+.confirma>.nota[hidden]{display:none}
+/* Pétalos del festejo */
+.lluvia{position:fixed;inset:0;z-index:60;pointer-events:none;overflow:hidden}
+.lluvia span{position:absolute;left:0;top:0;margin:-8px 0 0 -8px;filter:drop-shadow(0 1px 1.5px rgba(70,30,26,.3))}
+.lluvia svg{display:block;width:100%;height:auto}
 </style>

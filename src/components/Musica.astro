@@ -2,7 +2,8 @@
 // Música de fondo: arranca al tocar el sello del sobre (los celulares exigen un toque
 // para reproducir sonido) y se controla con un botoncito flotante.
 ---
-<audio id="musica" src="/musica/perfect.mp3" loop preload="none"></audio>
+<!-- #t=2.6: la canción tiene 2,7 s de silencio al principio; se arranca justo antes de que suene -->
+<audio id="musica" src="/musica/perfect.mp3#t=2.6" preload="none"></audio>
 <button class="musica-btn" id="musica-btn" type="button" aria-label="Reproducir música" aria-pressed="false">
   <span class="barras" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
 </button>
@@ -11,6 +12,7 @@
   const audio = document.getElementById('musica') as HTMLAudioElement;
   const btn = document.getElementById('musica-btn') as HTMLButtonElement;
   const VOLUMEN = 0.6;
+  const INICIO = 2.6;        // segundo en que empieza a sonar la canción
   let quiereSonar = false;   // lo que eligió la persona
   let fade = 0;
 
@@ -24,11 +26,11 @@
   // Subida suave de volumen (en iPhone el volumen no se puede cambiar y suena directo)
   const subir = () => {
     cancelAnimationFrame(fade);
-    audio.volume = 0;
+    audio.volume = VOLUMEN * 0.25;
     const t0 = performance.now();
     const paso = (t: number) => {
-      const k = Math.min(1, (t - t0) / 3000);
-      audio.volume = VOLUMEN * k;
+      const k = Math.min(1, (t - t0) / 1500);
+      audio.volume = VOLUMEN * (0.25 + 0.75 * k);
       if (k < 1) fade = requestAnimationFrame(paso);
     };
     fade = requestAnimationFrame(paso);
@@ -36,10 +38,23 @@
 
   const reproducir = () => {
     quiereSonar = true;
+    if (audio.currentTime < INICIO) audio.currentTime = INICIO;
     subir();
     audio.play().catch(() => { quiereSonar = false; pintar(); });
   };
   const pausar = () => { quiereSonar = false; audio.pause(); };
+
+  // Al terminar vuelve a empezar, salteando el silencio inicial
+  audio.addEventListener('ended', () => {
+    audio.currentTime = INICIO;
+    if (quiereSonar) audio.play().catch(() => {});
+  });
+
+  // Se descarga mientras la persona mira el sobre, así suena apenas toca el sello
+  // (si ya tocó el sello antes de que termine de cargar la página, no se toca nada para no cortarla)
+  const precargar = () => { if (!quiereSonar) { audio.preload = 'auto'; audio.load(); } };
+  if (document.readyState === 'complete') precargar();
+  else window.addEventListener('load', precargar, { once: true });
 
   audio.addEventListener('play', pintar);
   audio.addEventListener('pause', pintar);

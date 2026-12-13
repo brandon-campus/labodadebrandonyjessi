@@ -83,3 +83,6 @@ export const regalos = {
 };
 
 export const fechaLimite = '21 de diciembre';
+
+// Hasta cuándo cuenta la cuenta regresiva: la ceremonia, hora de Argentina (UTC-3)
+export const momentoBoda = '2027-01-16T12:00:00-03:00';

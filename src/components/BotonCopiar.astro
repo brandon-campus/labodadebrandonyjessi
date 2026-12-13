@@ -1,0 +1,6 @@
+---
+// Botón "Copiar" para un dato (la lógica y los estilos están en Regalos.astro)
+interface Props { valor: string; que: string }
+const { valor, que } = Astro.props;
+---
+<button class="copiar" type="button" data-copiar={valor} aria-label={`Copiar ${que}`}><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect class="hoja" x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path class="hoja" d="M10.5 3.5v-.5a1.5 1.5 0 0 0-1.5-1.5H4A1.5 1.5 0 0 0 2.5 3v5A1.5 1.5 0 0 0 4 9.5h.5"/><path class="tilde" d="M3.5 8.5l3 3 6-7"/></svg><span>Copiar</span></button>

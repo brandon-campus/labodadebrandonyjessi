@@ -1,0 +1,76 @@
+---
+import { momentoBoda } from '../data/boda';
+const unidades = [
+  { id: 'd', uno: 'día', varios: 'días' },
+  { id: 'h', uno: 'hora', varios: 'horas' },
+  { id: 'm', uno: 'minuto', varios: 'minutos' },
+  { id: 's', uno: 'segundo', varios: 'segundos' },
+];
+---
+<section class="cuenta" aria-labelledby="cuenta-t" data-boda={momentoBoda}>
+  <h2 id="cuenta-t" class="cuenta-t">Faltan</h2>
+  <div class="unidades" role="timer" aria-live="off">
+    {unidades.map((u) => (
+      <div class="unidad">
+        <span class="num" data-u={u.id}>–</span>
+        <span class="lbl" data-uno={u.uno} data-varios={u.varios}>{u.varios}</span>
+      </div>
+    ))}
+  </div>
+  <p class="cuenta-pie">para el gran día</p>
+</section>
+
+<script>
+  const caja = document.querySelector('.cuenta') as HTMLElement;
+  const boda = new Date(caja.dataset.boda!).getTime();
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nums = Object.fromEntries(
+    [...caja.querySelectorAll<HTMLElement>('.num')].map((n) => [n.dataset.u!, n]),
+  );
+
+  const poner = (id: string, valor: number) => {
+    const el = nums[id];
+    const texto = id === 'd' ? String(valor) : String(valor).padStart(2, '0');
+    if (el.textContent === texto) return;
+    el.textContent = texto;
+    const lbl = el.nextElementSibling as HTMLElement;
+    lbl.textContent = valor === 1 ? lbl.dataset.uno! : lbl.dataset.varios!;
+    if (!quieto) el.animate(
+      [{ opacity: 0.15, transform: 'translateY(-7px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 550, easing: 'cubic-bezier(.2,.7,.2,1)' },
+    );
+  };
+
+  let reloj = 0;
+  const actualizar = () => {
+    const falta = boda - Date.now();
+    if (falta <= 0) {
+      clearInterval(reloj);
+      caja.classList.add('llego');
+      (caja.querySelector('.cuenta-t') as HTMLElement).textContent = '¡Llegó el gran día!';
+      return;
+    }
+    const seg = Math.floor(falta / 1000);
+    poner('d', Math.floor(seg / 86400));
+    poner('h', Math.floor((seg % 86400) / 3600));
+    poner('m', Math.floor((seg % 3600) / 60));
+    poner('s', seg % 60);
+  };
+  actualizar();
+  reloj = window.setInterval(actualizar, 1000);
+</script>
+
+<style is:global>
+.cuenta{position:relative;padding:0 22px 60px;text-align:center}
+.cuenta .cuenta-t{font-family:var(--texto);font-style:normal;font-size:.76rem;letter-spacing:.34em;text-transform:uppercase;color:var(--terracota);margin-bottom:16px}
+.unidades{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:360px;margin:0 auto}
+.unidad{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 4px 12px;
+  background:rgba(252,246,240,.75);border:1px solid rgba(178,99,95,.45);border-radius:44px 44px 4px 4px}
+.unidad::before{content:"";position:absolute;inset:3px;border:1px solid rgba(178,99,95,.22);border-radius:41px 41px 2px 2px;pointer-events:none}
+.unidad .num{display:block;font-family:var(--display);font-style:italic;font-weight:500;font-size:2.3rem;line-height:1;color:var(--terracota);font-variant-numeric:lining-nums tabular-nums}
+.unidad .lbl{font-size:.56rem;letter-spacing:.2em;text-transform:uppercase;color:var(--tinta);opacity:.85}
+@media (max-width:380px){.unidades{gap:7px}.unidad .lbl{letter-spacing:.1em;font-size:.52rem}}
+.cuenta-pie{font-family:var(--display);font-style:italic;font-size:1.4rem;color:var(--tinta);margin-top:16px}
+.cuenta.llego .unidades,.cuenta.llego .cuenta-pie{display:none}
+.cuenta.llego .cuenta-t{font-family:var(--display);font-style:italic;font-size:2rem;letter-spacing:0;text-transform:none}
+</style>
