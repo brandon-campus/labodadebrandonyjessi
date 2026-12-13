@@ -12,7 +12,7 @@ const petalos = Array.from({ length: cantidad }, (_, i) => {
   const dur = entre(11, 19);
   return {
     x: ((i + entre(0.1, 0.9)) / cantidad) * 100,       // repartidos a lo ancho
-    tam: entre(9, 17),
+    tam: entre(11, 19),
     dur,
     delay: -entre(0, dur),                              // negativos: ya están cayendo al abrir
     deriva: entre(-40, 40),
