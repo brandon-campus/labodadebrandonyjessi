@@ -8,7 +8,7 @@
     ['.bienvenida .interior > *', 0.18],
     ['.banda', 0],
     ['.paso > *', 0.08],
-    ['.vestimenta > .div, .vestimenta > h2, .vestimenta > .tag', 0.12],
+    ['.vestimenta > h2, .vestimenta > .tag', 0.12],
     ['.grupo h3', 0],
     ['.look', 0.15],
     ['.regalos > *', 0.12],
@@ -16,6 +16,9 @@
     ['.confirma > form, .confirma > .nota, .confirma > .limite', 0.12],
     ['.cierre .mono, .cierre .nombres-cierre', 0.2],
   ];
+
+  // Adornos que "florecen" (cada uno tiene su propia animación en el CSS de abajo)
+  const flores = ['.orq-wrap', '.rosas-bi', '.confirma > .deco', '.vestimenta > .div', '.regalos .avion'];
 
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -37,8 +40,21 @@
       });
     }
 
+    // Los adornos arrancan recortados casi a cero, así que se observan aparte:
+    // florecen apenas su punto de partida entra en pantalla.
+    const obsFlores = new IntersectionObserver((entradas) => {
+      for (const e of entradas) {
+        if (e.isIntersecting || e.boundingClientRect.top < 0) { e.target.classList.add('visible'); obsFlores.unobserve(e.target); }
+      }
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0 });
+    const adornos = [...document.querySelectorAll(flores.join(','))];
+    adornos.forEach((el) => el.classList.add('florece'));
+
     // Empezar a observar recién cuando se abre el sobre (si no, se animarían tapados)
-    const empezar = () => elementos.forEach((el) => obs.observe(el));
+    const empezar = () => {
+      elementos.forEach((el) => obs.observe(el));
+      adornos.forEach((el) => obsFlores.observe(el));
+    };
     if (document.getElementById('sobre')) window.addEventListener('invitacion:abierta', empezar, { once: true });
     else empezar();
   }
@@ -52,6 +68,27 @@
   /* La línea punteada entre Civil, Ceremonia y Celebración se dibuja hacia abajo */
   .paso:not(:last-child)::after{transform:scaleY(0);transform-origin:top;transition:transform .9s ease .5s}
   .paso:has(> .mapa.visible)::after{transform:scaleY(1)}
+
+  /* --- Adornos que florecen --- */
+  /* Orquídeas: se abren desde el centro; después aparece el monograma */
+  .orq-wrap.florece img.o{opacity:0;transform:scale(.72) translateY(10px);transform-origin:50% 62%;filter:blur(3px);transition:opacity 1.4s ease .1s,transform 2s cubic-bezier(.2,.8,.2,1) .1s,filter 1.6s ease .1s}
+  .orq-wrap.florece img.m{opacity:0;transform:scale(.85);transition:opacity 1.4s ease .9s,transform 1.6s cubic-bezier(.2,.8,.2,1) .9s}
+  .orq-wrap.florece.visible img.o{opacity:1;transform:none;filter:none}
+  .orq-wrap.florece.visible img.m{opacity:.95;transform:none}
+
+  /* Rosas y vides de esquina: crecen desde su esquina como una enredadera
+     (la esquina del dibujo es la de arriba a la izquierda del archivo, aunque esté espejado) */
+  .rosas-bi.florece,.confirma>.deco.florece{clip-path:circle(2px at 14% 14%);transition:clip-path 2.6s cubic-bezier(.3,.6,.3,1) .2s}
+  .confirma>.deco.e2.florece{transition-delay:.5s}
+  .rosas-bi.florece.visible,.confirma>.deco.florece.visible{clip-path:circle(150% at 14% 14%)}
+
+  /* Divisor del Dress code: se despliega desde el centro */
+  .vestimenta>.div.florece{clip-path:inset(0 calc(50% - 1px) 0 calc(50% - 1px));transition:clip-path 1.8s cubic-bezier(.3,.6,.3,1) .1s}
+  .vestimenta>.div.florece.visible{clip-path:inset(0 0 0 0)}
+
+  /* Regalo: se dibuja trazo por trazo */
+  .regalos .avion.florece :is(rect,path){stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.6s ease-in-out .3s}
+  .regalos .avion.florece.visible :is(rect,path){stroke-dashoffset:0}
 
   /* Entrada de la portada al abrir el sobre */
   html.js .hero .top,html.js .hero .fecha,html.js .cal{opacity:0;transition:opacity 1.4s ease}
