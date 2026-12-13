@@ -4,79 +4,81 @@ import BotonCopiar from './BotonCopiar.astro';
 const { peru, argentina } = regalos;
 ---
 <section class="regalos" aria-labelledby="reg-t">
+  <!-- paquete de regalo (se dibuja trazo por trazo, ver Revelar.astro) -->
   <svg class="avion" viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="42" width="68" height="46" rx="2" pathLength="1"/><rect x="11" y="30" width="78" height="14" rx="2" pathLength="1"/><path d="M50 30v58M50 30C42 12 22 10 26 22c3 8 18 8 24 8zM50 30c8-18 28-20 24-8-3 8-18 8-24 8z" pathLength="1"/></svg>
-  <h2 id="reg-t">Regalos</h2>
-  <p>El mejor regalo que podemos recibir es contar con tu presencia en el día más especial de nuestra historia.</p>
-  <p>Pero si aun así deseás hacernos un regalo, te dejamos nuestros datos para colaborar con nuestra luna de miel y con el comienzo de nuestra vida juntos.</p>
-  <details>
-    <summary>Podés hacerlo acá<span class="mas" aria-hidden="true"></span></summary>
-    <div class="datos">
-      <h3><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Bandera de Perú"><rect width="30" height="20" fill="#fff"/><rect width="10" height="20" fill="#d91023"/><rect x="20" width="10" height="20" fill="#d91023"/></svg>Perú</h3>
-      <span class="k">{peru.banco}</span>
-      <span class="k">Número de cuenta BCP Soles</span>
-      <div class="fila"><span class="v">{peru.cuenta}</span><BotonCopiar valor={peru.cuenta} que="número de cuenta" /></div>
-      <span class="k">Cuenta interbancaria</span>
-      <div class="fila"><span class="v">{peru.cci}</span><BotonCopiar valor={peru.cci} que="cuenta interbancaria" /></div>
-      <span class="k">Titular</span>
-      <div class="fila"><span class="v">{peru.titular}</span><BotonCopiar valor={peru.titular} que="nombre del titular" /></div>
-      <h3><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Bandera de Argentina"><rect width="30" height="20" fill="#74acdf"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><circle cx="15" cy="10" r="2.1" fill="#f6b40e"/></svg>Argentina</h3>
-      <span class="k">Alias</span>
-      <div class="fila"><span class="v">{argentina.alias}</span><BotonCopiar valor={argentina.alias} que="alias" /></div>
+  <h2 id="reg-t" class="reg-t">Tu presencia es nuestro mejor regalo</h2>
+  <p>Y si además querés acompañarnos en esta nueva etapa, cualquier detalle nos va a ayudar con el sueño de nuestra luna de miel y con el inicio de nuestra vida juntos.</p>
+  <button class="ver-como" type="button" id="ver-como" aria-haspopup="dialog">Ver cómo hacerlo <span aria-hidden="true">→</span></button>
+
+  <!-- Tarjeta que sube desde abajo con los datos -->
+  <dialog class="hoja-regalo" id="hoja-regalo" aria-labelledby="hoja-t">
+    <div class="hoja-in">
+      <span class="manija" aria-hidden="true"></span>
+      <button class="hoja-cerrar" type="button" aria-label="Cerrar">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8"/></svg>
+      </button>
+      <h3 class="hoja-t" id="hoja-t">Gracias por tu cariño</h3>
+      <p class="hoja-sub">Podés hacerlo desde Argentina o desde Perú</p>
+      <div class="datos">
+        <h3><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Bandera de Argentina"><rect width="30" height="20" fill="#74acdf"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><circle cx="15" cy="10" r="2.1" fill="#f6b40e"/></svg>Argentina</h3>
+        <span class="k">Alias</span>
+        <div class="fila"><span class="v">{argentina.alias}</span><BotonCopiar valor={argentina.alias} que="alias" /></div>
+        <span class="k">CVU</span>
+        <div class="fila"><span class="v">{argentina.cvu}</span><BotonCopiar valor={argentina.cvu} que="CVU" /></div>
+        <span class="k">Titular</span>
+        <div class="fila"><span class="v">{argentina.titular}</span><BotonCopiar valor={argentina.titular} que="nombre del titular" /></div>
+
+        <h3><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Bandera de Perú"><rect width="30" height="20" fill="#fff"/><rect width="10" height="20" fill="#d91023"/><rect x="20" width="10" height="20" fill="#d91023"/></svg>Perú</h3>
+        <span class="k">{peru.banco}</span>
+        <span class="k">Número de cuenta BCP Soles</span>
+        <div class="fila"><span class="v">{peru.cuenta}</span><BotonCopiar valor={peru.cuenta} que="número de cuenta" /></div>
+        <span class="k">Cuenta interbancaria</span>
+        <div class="fila"><span class="v">{peru.cci}</span><BotonCopiar valor={peru.cci} que="cuenta interbancaria" /></div>
+        <span class="k">Titular</span>
+        <div class="fila"><span class="v">{peru.titular}</span><BotonCopiar valor={peru.titular} que="nombre del titular" /></div>
+      </div>
     </div>
-  </details>
+  </dialog>
   <p class="sr" id="copiado-aviso" aria-live="polite"></p>
 </section>
 
 <script>
-  // --- Desplegable que se abre y cierra suave ---
-  const det = document.querySelector('.regalos details') as HTMLDetailsElement;
-  const sum = det.querySelector('summary') as HTMLElement;
-  const cont = det.querySelector('.datos') as HTMLElement;
+  // --- Tarjeta de datos que sube desde abajo ---
+  const hoja = document.getElementById('hoja-regalo') as HTMLDialogElement;
+  const abrirBtn = document.getElementById('ver-como') as HTMLButtonElement;
+  const html = document.documentElement;
   const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let anim: Animation | null = null;
   const curva = 'cubic-bezier(.3,.7,.2,1)';
+  let cerrando = false;
 
-  det.classList.toggle('abierto', det.open);
-  det.addEventListener('toggle', () => { if (!anim) det.classList.toggle('abierto', det.open); });
+  const fondo = (de: number, a: number, ms: number) => {
+    try { hoja.animate([{ opacity: de }, { opacity: a }], { duration: ms, pseudoElement: '::backdrop', fill: 'forwards' }); } catch {}
+  };
 
-  sum.addEventListener('click', (e) => {
-    if (quieto) return;               // sin animaciones: se comporta como siempre
-    e.preventDefault();
-    const desde = anim ? cont.offsetHeight : null;
-    anim?.cancel();
-    cont.style.overflow = 'hidden';
-
-    if (!det.open || det.classList.contains('cerrando')) {
-      // Abrir
-      det.classList.remove('cerrando');
-      det.classList.add('abierto');
-      det.open = true;
-      const alto = cont.scrollHeight;
-      anim = cont.animate(
-        [{ height: `${desde ?? 0}px`, opacity: desde ? 1 : 0 }, { height: `${alto}px`, opacity: 1 }],
-        { duration: 650, easing: curva },
-      );
-      if (desde === null) {
-        [...cont.children].forEach((hijo, i) => hijo.animate(
-          [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
-          { duration: 500, delay: 120 + i * 45, easing: 'ease-out', fill: 'backwards' },
-        ));
-      }
-    } else {
-      // Cerrar
-      det.classList.add('cerrando');
-      det.classList.remove('abierto');
-      anim = cont.animate(
-        [{ height: `${desde ?? cont.offsetHeight}px`, opacity: 1 }, { height: '0px', opacity: 0 }],
-        { duration: 420, easing: curva },
-      );
-    }
-    anim.onfinish = () => {
-      if (det.classList.contains('cerrando')) { det.open = false; det.classList.remove('cerrando'); }
-      cont.style.overflow = '';
-      anim = null;
-    };
+  abrirBtn.addEventListener('click', () => {
+    hoja.showModal();
+    html.classList.add('hoja-abierta');
+    if (quieto) return;
+    hoja.animate([{ transform: 'translateY(100%)' }, { transform: 'none' }], { duration: 550, easing: curva });
+    fondo(0, 1, 400);
   });
+
+  const cerrar = async () => {
+    if (cerrando || !hoja.open) return;
+    cerrando = true;
+    if (!quieto) {
+      fondo(1, 0, 300);
+      await hoja.animate([{ transform: 'none' }, { transform: 'translateY(100%)' }], { duration: 380, easing: 'cubic-bezier(.5,0,.75,0)', fill: 'forwards' }).finished;
+    }
+    hoja.close();
+    hoja.getAnimations({ subtree: false }).forEach((a) => a.cancel());
+    html.classList.remove('hoja-abierta');
+    cerrando = false;
+  };
+
+  hoja.querySelector('.hoja-cerrar')!.addEventListener('click', cerrar);
+  hoja.addEventListener('cancel', (e) => { e.preventDefault(); cerrar(); });      // tecla Escape / gesto atrás
+  hoja.addEventListener('click', (e) => { if (e.target === hoja) cerrar(); });    // toque en el fondo oscuro
 
   // --- Botones para copiar ---
   const aviso = document.getElementById('copiado-aviso') as HTMLElement;
@@ -90,7 +92,7 @@ const { peru, argentina } = regalos;
       const t = Object.assign(document.createElement('textarea'), { value: texto });
       t.setAttribute('readonly', '');
       t.style.cssText = 'position:fixed;opacity:0';
-      document.body.append(t);
+      hoja.append(t);
       t.select();
       const ok = document.execCommand('copy');
       t.remove();
@@ -118,22 +120,33 @@ const { peru, argentina } = regalos;
 <style is:global>
 .regalos{position:relative;padding:50px 24px 56px;text-align:center;background-color:#f4e2e3;background-image:url("/img/papel.jpg");background-blend-mode:multiply;background-size:900px auto}
 .regalos .avion{display:block;width:96px;height:auto;margin:0 auto 14px;fill:none;stroke:var(--terracota);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
-.regalos p{max-width:31ch;margin:16px auto 0;font-size:1.05rem;line-height:1.55;color:var(--tinta)}
-.regalos details{max-width:340px;margin:28px auto 0;text-align:left;border-top:1px solid rgba(178,99,95,.45);border-bottom:1px solid rgba(178,99,95,.45)}
-.regalos summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 4px;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--terracota-oscuro)}
-.regalos summary::-webkit-details-marker{display:none}
-/* "+" hecho con dos rayitas: la vertical gira y se acuesta, y queda un "−" */
-.regalos summary .mas{position:relative;flex:none;width:13px;height:13px;margin-right:2px;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
-.regalos summary .mas::before,.regalos summary .mas::after{content:"";position:absolute;left:0;right:0;top:50%;height:1.3px;margin-top:-.65px;background:currentColor;border-radius:1px;transition:transform .5s cubic-bezier(.3,.7,.2,1)}
-.regalos summary .mas::after{transform:rotate(90deg)}
-.regalos details.abierto summary .mas{transform:rotate(180deg)}
-.regalos details.abierto summary .mas::after{transform:rotate(0deg)}
-.regalos .datos{padding:2px 4px 20px;font-size:.98rem;line-height:1.5;color:var(--tinta)}
-.regalos .datos h3{font-family:var(--display);font-style:italic;font-weight:500;font-size:1.5rem;color:var(--terracota);margin:14px 0 6px;display:flex;align-items:center;gap:10px}
+.regalos .reg-t{font-size:2rem;line-height:1.15;max-width:19ch;margin-inline:auto}
+.regalos>p{max-width:31ch;margin:16px auto 0;font-size:1.02rem;line-height:1.6;color:var(--tinta)}
+.ver-como{display:inline-flex;align-items:center;gap:8px;margin-top:24px;padding:4px 2px;background:none;border:0;border-bottom:1px solid rgba(138,71,67,.5);cursor:pointer;
+  font:inherit;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terracota-oscuro)}
+.ver-como span{letter-spacing:0;font-size:1rem;transition:transform .3s ease}
+@media (hover:hover){.ver-como:hover span{transform:translateX(4px)}}
+
+/* Tarjeta inferior */
+html.hoja-abierta,html.hoja-abierta body{overflow:hidden}
+.hoja-regalo{position:fixed;inset:auto 0 0 0;margin:0 auto;width:100%;max-width:480px;max-height:88vh;max-height:88dvh;padding:0;border:0;border-radius:22px 22px 0 0;
+  background:var(--papel) url("/img/papel.jpg") center top/900px auto;color:var(--tinta);box-shadow:0 -10px 40px rgba(74,40,36,.3);overflow-y:auto;overscroll-behavior:contain}
+.hoja-regalo::backdrop{background:rgba(74,40,36,.45);backdrop-filter:blur(2px)}
+.hoja-in{position:relative;padding:14px 24px calc(28px + env(safe-area-inset-bottom));text-align:left}
+.hoja-in::before{content:"";position:absolute;inset:8px;top:30px;border:1px solid rgba(178,99,95,.25);border-radius:14px;pointer-events:none}
+.manija{display:block;width:42px;height:4px;border-radius:2px;background:rgba(178,99,95,.35);margin:0 auto 18px}
+.hoja-cerrar{position:absolute;top:16px;right:16px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(178,99,95,.45);background:rgba(252,246,240,.9);cursor:pointer;color:var(--terracota-oscuro)}
+.hoja-cerrar svg{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
+.hoja-cerrar:focus-visible{outline:2px solid var(--terracota-oscuro);outline-offset:2px}
+.hoja-t{font-family:var(--display);font-style:italic;font-weight:500;font-size:1.9rem;line-height:1.1;color:var(--terracota);text-align:center;margin-top:14px}
+.hoja-sub{font-size:.85rem;font-style:italic;text-align:center;opacity:.85;margin:4px 0 4px}
+.hoja-regalo .datos{padding:4px 10px 6px;font-size:.98rem;line-height:1.5}
+
+/* Datos (compartidos) */
+.regalos .datos h3{font-family:var(--display);font-style:italic;font-weight:500;font-size:1.5rem;color:var(--terracota);margin:18px 0 4px;display:flex;align-items:center;gap:10px}
 .regalos .flag{flex:none;width:30px;height:20px;border-radius:3px;box-shadow:0 0 0 1px rgba(74,61,57,.25)}
-.regalos .datos h3:first-child{margin-top:4px}
 .regalos .datos .k{display:block;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terracota-oscuro);margin-top:10px}
-.regalos .datos .v{display:block;font-size:1.05rem;word-break:break-all;user-select:all;-webkit-user-select:all}
+.regalos .datos .v{display:block;font-size:1.02rem;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all}
 /* Botón para copiar cada dato */
 .regalos .fila{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .regalos .fila .v{flex:1;min-width:0}

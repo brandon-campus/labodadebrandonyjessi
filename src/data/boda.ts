@@ -78,7 +78,9 @@ export const regalos = {
     titular: 'Brandon Candia Bocangel',
   },
   argentina: {
-    alias: 'jessiybrandon',
+    alias: 'brandonyjessica',
+    cvu: '0000003100023553665627',
+    titular: 'Brandon Will Candia Bocangel',
   },
 };
 
