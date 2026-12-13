@@ -41,11 +41,15 @@ const ilustraciones = {
 
 <style is:global>
 .banda{position:relative;aspect-ratio:4/5;overflow:hidden;background:#6b4a40}
-.banda .sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:pasar 9s infinite}
+.banda .sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:pasar 9s infinite,kb-acerca 9s linear infinite}
+/* Zoom lento mientras cada foto está a la vista: la 1 y la 3 se acercan, la 2 se aleja */
+.banda .sl:nth-of-type(2){animation-name:pasar,kb-aleja}
 .banda .sl:nth-of-type(1){animation-delay:-.6s;object-position:50% 25%}
 /* Foto horizontal: encuadre para que se vean Jessica y Brandon */
 .banda .sl:nth-of-type(2){animation-delay:2.4s;object-position:60% 30%}
 .banda .sl:nth-of-type(3){animation-delay:5.4s;object-position:50% 30%}
+@keyframes kb-acerca{0%{transform:scale(1)}40%,100%{transform:scale(1.09) translate(0,-1%)}}
+@keyframes kb-aleja{0%{transform:scale(1.1) translate(1%,0)}40%,100%{transform:scale(1.01)}}
 @keyframes pasar{0%{opacity:0}7%{opacity:1}33%{opacity:1}40%{opacity:0}100%{opacity:0}}
 .banda::after{content:"";position:absolute;inset:14px;border:1px solid rgba(246,230,216,.75);pointer-events:none;z-index:2}
 .itinerario{--fondo:#efd8cf;position:relative;padding:52px 26px 44px;background:var(--fondo) url("/img/fondo_rosa.jpg") center top/100% auto repeat-y}

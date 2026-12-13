@@ -23,6 +23,11 @@ import Petalos from './Petalos.astro';
 <style is:global>
 .hero{position:relative;aspect-ratio:3/5;background:#5b4a3f;color:var(--crema)}
 .hero>img.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+/* Zoom lento de la foto: arranca al abrir el sobre y va y viene muy despacio */
+.hero{overflow:hidden}
+html.js .hero>img.foto{transform-origin:55% 30%;animation:kb-portada 26s ease-in-out infinite alternate;animation-play-state:paused}
+html.abierta .hero>img.foto{animation-play-state:running}
+@keyframes kb-portada{from{transform:scale(1.12)}to{transform:scale(1.01) translate(-1%,1%)}}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,36,30,.55) 0,rgba(60,36,30,0) 22%,rgba(60,36,30,0) 38%,rgba(96,48,44,.78) 74%,rgba(110,54,50,.92) 100%)}
 .hero .top{position:absolute;z-index:2;top:7%;left:0;right:0;text-align:center}
 .hero .top .caps{color:var(--crema);font-size:.76rem;letter-spacing:.34em}
