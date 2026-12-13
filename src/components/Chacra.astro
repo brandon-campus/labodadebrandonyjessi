@@ -2,17 +2,19 @@
 import { Image } from 'astro:assets';
 import chacra from '../assets/chacra.webp';
 ---
-<section class="transporte" aria-label="Dónde es la celebración">
+<section class="transporte" aria-labelledby="chacra-t">
+  <h2 id="chacra-t" class="chacra-t">Nuestra celebración</h2>
   <figure class="chacra">
     <Image src={chacra} alt="Ilustración en acuarela de Chacra Los Pinos, con palmeras, árboles y la casa de frente" widths={[480, 960]} sizes="(max-width: 480px) 100vw, 480px" />
     <figcaption><span class="nom">Chacra Los Pinos</span><span class="dir">Diagonal 434 esquina 213 B, El Pato</span></figcaption>
   </figure>
-  <p class="inv it">Esta celebración es solo para familia y nuestros amigos más cercanos.</p>
-  <p class="inv">Será un día muy especial y es muy importante para nosotros saber si vas a poder acompañarnos.</p>
+  <p class="inv it">Hemos preparado un festejo muy especial para compartir este día con ustedes, nuestra familia y amigos más cercanos.</p>
+  <p class="inv">Por eso, es muy importante para nosotros saber si vas a poder acompañarnos.</p>
 </section>
 
 <style is:global>
 .transporte{position:relative;padding:50px 22px 60px;text-align:center;background:#ecdecf url("/img/fondo_crema.jpg") center top/100% auto repeat-y}
+.transporte .chacra-t{margin:0 0 14px}
 .chacra{margin:0 -6px}
 .chacra img{width:100%;height:auto;mix-blend-mode:multiply}
 .chacra figcaption{display:flex;flex-direction:column;gap:2px;margin-top:2px}
