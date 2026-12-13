@@ -6,6 +6,7 @@ import foto2 from '../assets/sonrisa-jardin.png';
   <Image class="fondo" src={foto2} alt="Jessica sonriendo" widths={[480, 960]} sizes="(max-width: 480px) 100vw, 480px" />
   <img class="mono" src="/img/monograma_crema.svg" alt="Monograma J y B" width="112" height="109">
   <p class="nombres-cierre">Brandon y Jessica</p>
+  <p class="gracias-cierre">Gracias por ser parte de nuestra historia</p>
 </footer>
 
 <style is:global>
@@ -17,4 +18,5 @@ import foto2 from '../assets/sonrisa-jardin.png';
 .cierre>*:not(img.fondo){position:relative;z-index:2}
 .cierre .mono{width:64px;height:auto;margin:0 auto 8px}
 .cierre .nombres-cierre{font-family:var(--display);font-style:italic;font-size:1.8rem;line-height:1.1}
+.cierre .gracias-cierre{margin-top:10px;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;opacity:.88;max-width:30ch;line-height:1.7;text-wrap:balance}
 </style>

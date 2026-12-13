@@ -29,6 +29,7 @@ const ars = (n: number) => '$' + n.toLocaleString('es-AR');
           <p class="cubierto-calma">No hace falta que hagas nada ahora: en unos días te escribimos por WhatsApp con los datos 🤍</p>
           <label class="op entendido"><input type="checkbox" id="entendido"> Entendido, lo tengo en cuenta</label>
         </div>
+        <div class="campo"><label class="t" for="cancion">¿Qué canción no puede faltar? 🎶</label><input class="tx" id="cancion" type="text" placeholder="Canción y artista" autocomplete="off"></div>
       </div>
     </div>
 
@@ -97,6 +98,8 @@ const ars = (n: number) => '$' + n.toLocaleString('es-AR');
       const n = cuantos();
       m.push('Confirmo mi asistencia.');
       m.push(n === 1 ? 'Voy yo solamente.' : `Somos ${n} personas (contándome).`);
+      const cancion = (document.getElementById('cancion') as HTMLInputElement).value.trim();
+      if (cancion) m.push('Canción que no puede faltar: ' + cancion);
     } else {
       m.push('Lamentablemente no puedo asistir.');
     }
@@ -221,6 +224,7 @@ const ars = (n: number) => '$' + n.toLocaleString('es-AR');
 .confirma .cubierto-total:empty{display:none}
 .confirma .cubierto-calma{font-size:.84rem;opacity:.92;margin-top:8px}
 .confirma .op.entendido{margin:12px 0 0;font-size:.95rem}
+.confirma input.tx::placeholder{color:rgba(74,61,57,.45);font-style:italic}
 /* Agradecimiento */
 .confirma .gracias{max-width:330px;margin:0 auto;outline:none}
 .confirma .gracias[hidden]{display:none}
