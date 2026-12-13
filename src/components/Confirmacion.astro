@@ -29,7 +29,6 @@ const ars = (n: number) => '$' + n.toLocaleString('es-AR');
           <p class="cubierto-calma">No hace falta que hagas nada ahora: en unos días te escribimos por WhatsApp con los datos 🤍</p>
           <label class="op entendido"><input type="checkbox" id="entendido"> Entendido, lo tengo en cuenta</label>
         </div>
-        <div class="campo"><label class="t" for="cancion">¿Qué canción no puede faltar? 🎶</label><input class="tx" id="cancion" type="text" placeholder="Canción y artista" autocomplete="off"></div>
       </div>
     </div>
 
@@ -38,6 +37,8 @@ const ars = (n: number) => '$' + n.toLocaleString('es-AR');
       <label class="op"><input type="radio" name="micro" value="No"> No, gracias</label>
       <p class="sub">Si lo necesitás, nos comunicaremos con vos para contarte cómo va a ser.</p>
     </fieldset>
+    <!-- Fuera del bloque animado a propósito: Safari en iPhone se lleva mal con campos de texto dentro de él -->
+    <div class="campo" id="campo-cancion" hidden><label class="t" for="cancion">¿Qué canción no puede faltar? 🎶</label><input class="tx" id="cancion" type="text" placeholder="Canción y artista" autocomplete="off"></div>
     <div class="campo"><label class="t" for="nota">Algo que tengamos que saber</label><textarea id="nota"></textarea></div>
     <button class="btn" type="submit">Enviar por WhatsApp</button>
     <p class="err" id="err" role="alert"></p>
@@ -75,6 +76,7 @@ const ars = (n: number) => '$' + n.toLocaleString('es-AR');
     const si = v('asiste') === 'si';
     soloSi.classList.toggle('abierto', si);
     soloSi.inert = !si;
+    (document.getElementById('campo-cancion') as HTMLElement).hidden = !si;
   };
   f.querySelectorAll('input[name=asiste]').forEach((r) => r.addEventListener('change', mostrarSoloSi));
   f.querySelectorAll('input[name=cuantos]').forEach((r) => r.addEventListener('change', actualizarTotal));
@@ -224,6 +226,7 @@ const ars = (n: number) => '$' + n.toLocaleString('es-AR');
 .confirma .cubierto-total:empty{display:none}
 .confirma .cubierto-calma{font-size:.84rem;opacity:.92;margin-top:8px}
 .confirma .op.entendido{margin:12px 0 0;font-size:.95rem}
+.confirma .campo[hidden]{display:none}
 .confirma input.tx::placeholder{color:rgba(74,61,57,.45);font-style:italic}
 /* Agradecimiento */
 .confirma .gracias{max-width:330px;margin:0 auto;outline:none}
