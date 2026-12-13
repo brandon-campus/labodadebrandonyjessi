@@ -1,0 +1,73 @@
+---
+// Pétalos rosa palo que caen lento sobre la portada.
+// Los valores "al azar" salen de una semilla fija para que siempre se vean igual de bien repartidos.
+interface Props { cantidad?: number }
+const { cantidad = 16 } = Astro.props;
+
+let semilla = 7;
+const azar = () => ((semilla = (semilla * 16807) % 2147483647) - 1) / 2147483646;
+const entre = (a: number, b: number) => a + azar() * (b - a);
+
+const petalos = Array.from({ length: cantidad }, (_, i) => {
+  const dur = entre(11, 19);
+  return {
+    x: ((i + entre(0.1, 0.9)) / cantidad) * 100,       // repartidos a lo ancho
+    tam: entre(9, 17),
+    dur,
+    delay: -entre(0, dur),                              // negativos: ya están cayendo al abrir
+    deriva: entre(-40, 40),
+    vaiven: entre(14, 30) * (azar() > 0.5 ? 1 : -1),
+    vaivenDur: entre(2.6, 4.2),
+    giroDur: entre(3.5, 7),
+    opacidad: entre(0.55, 0.9),
+  };
+});
+---
+<div class="petalos" aria-hidden="true">
+  <svg width="0" height="0" style="position:absolute">
+    <defs>
+      <linearGradient id="petalo-g" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#fbe9e4"/>
+        <stop offset=".55" stop-color="#ebc1b8"/>
+        <stop offset="1" stop-color="#d49a90"/>
+      </linearGradient>
+      <symbol id="petalo" viewBox="0 0 24 30">
+        <path d="M12 3Q9 0 6 2C-1 9 1 24 12 29C23 24 25 9 18 2Q15 0 12 3Z" fill="url(#petalo-g)"/>
+        <path d="M12 6Q11 17 12 26" fill="none" stroke="#c98d84" stroke-width=".6" stroke-linecap="round" opacity=".5"/>
+      </symbol>
+    </defs>
+  </svg>
+  {petalos.map((p) => (
+    <span
+      class="petalo"
+      style={`--x:${p.x.toFixed(1)}%;--tam:${p.tam.toFixed(1)}px;--dur:${p.dur.toFixed(2)}s;--delay:${p.delay.toFixed(2)}s;--deriva:${p.deriva.toFixed(0)}px;--vaiven:${p.vaiven.toFixed(0)}px;--vaiven-dur:${p.vaivenDur.toFixed(2)}s;--giro-dur:${p.giroDur.toFixed(2)}s;--op:${p.opacidad.toFixed(2)}`}
+    ><span><svg><use href="#petalo"/></svg></span></span>
+  ))}
+</div>
+
+<script>
+  // Pausa los pétalos cuando la portada no está en pantalla (ahorra batería)
+  const caja = document.querySelector('.petalos') as HTMLElement;
+  new IntersectionObserver(([e]) => caja.classList.toggle('pausa', !e.isIntersecting)).observe(caja);
+</script>
+
+<style is:global>
+.petalos{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;container-type:size}
+.petalo{position:absolute;top:0;left:var(--x);width:var(--tam);opacity:var(--op);will-change:transform;
+  animation:petalo-cae var(--dur) linear var(--delay) infinite}
+.petalo>span{display:block;animation:petalo-vaiven var(--vaiven-dur) ease-in-out var(--delay) infinite alternate}
+.petalo svg{display:block;width:100%;height:auto;aspect-ratio:24/30;filter:drop-shadow(0 1px 1.5px rgba(90,40,36,.25));
+  animation:petalo-gira var(--giro-dur) linear var(--delay) infinite}
+.petalos.pausa .petalo,.petalos.pausa .petalo>span,.petalos.pausa .petalo svg{animation-play-state:paused}
+
+@keyframes petalo-cae{
+  0%{transform:translate3d(0,-8cqh,0);opacity:0}
+  6%{opacity:var(--op)}
+  88%{opacity:var(--op)}
+  100%{transform:translate3d(var(--deriva),106cqh,0);opacity:0}
+}
+@keyframes petalo-vaiven{from{transform:translateX(calc(var(--vaiven) * -1)) rotate(-18deg)}to{transform:translateX(var(--vaiven)) rotate(18deg)}}
+@keyframes petalo-gira{from{transform:rotate3d(1,.35,.2,0deg)}to{transform:rotate3d(1,.35,.2,360deg)}}
+
+@media (prefers-reduced-motion:reduce){.petalos{display:none}}
+</style>

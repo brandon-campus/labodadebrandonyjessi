@@ -2,9 +2,11 @@
 import { Image } from 'astro:assets';
 import portada from '../assets/portada.jpg';
 import { eventos, linkCalendario } from '../data/boda';
+import Petalos from './Petalos.astro';
 ---
 <header class="hero">
   <Image class="foto" src={portada} alt="Brandon y Jessica sentados en una escalera de piedra, sonriendo" widths={[480, 960, 1200]} sizes="(max-width: 480px) 100vw, 480px" loading="eager" fetchpriority="high" />
+  <Petalos />
   <div class="top"><p class="caps">¡Nos casamos!</p></div>
   <details class="cal">
     <summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Guardar en calendario</summary>

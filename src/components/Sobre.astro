@@ -1,0 +1,116 @@
+---
+// Sobre de entrada: tapa la invitación hasta que se toca el sello.
+// Al terminar dispara el evento "invitacion:abierta" (lo usan la música y los efectos).
+---
+<div class="sobre-overlay" id="sobre" role="dialog" aria-modal="true" aria-label="Invitación de Brandon y Jessica">
+  <img class="sobre-rosas r1" src="/img/esq_rosas.png" alt="" aria-hidden="true">
+  <img class="sobre-rosas r2" src="/img/esq_rosas.png" alt="" aria-hidden="true">
+  <p class="sobre-arriba caps">Una invitación para vos</p>
+
+  <div class="sobre">
+    <div class="sobre-fondo"></div>
+    <div class="sobre-carta" aria-hidden="true">
+      <img src="/img/monograma_terracota.svg" alt="" width="112" height="109">
+      <p class="carta-nombres">Brandon y Jessica</p>
+      <p class="carta-fecha">16 · 01 · 2027</p>
+    </div>
+    <div class="sobre-frente"><i></i></div>
+    <div class="sobre-solapa"><i></i></div>
+    <button class="sello" type="button" aria-label="Abrir la invitación">
+      <img src="/img/monograma_crema.svg" alt="" width="112" height="109">
+    </button>
+  </div>
+
+  <p class="sobre-abajo">Tocá el sello para abrir</p>
+</div>
+<noscript><style>.sobre-overlay{display:none}</style></noscript>
+
+<script>
+  const overlay = document.getElementById('sobre') as HTMLElement;
+  const sello = overlay.querySelector('.sello') as HTMLButtonElement;
+  const html = document.documentElement;
+  const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  html.classList.add('sobre-cerrado');
+  sello.focus({ preventScroll: true });
+
+  const terminar = () => {
+    overlay.remove();
+    html.classList.remove('sobre-cerrado');
+    window.dispatchEvent(new Event('invitacion:abierta'));
+  };
+
+  const espera = (ms: number) => new Promise((r) => setTimeout(r, ms));
+
+  sello.addEventListener('click', async () => {
+    sello.disabled = true;
+    if (quieto) return terminar();
+    overlay.classList.add('paso-sello');      // el sello se rompe
+    await espera(350);
+    overlay.classList.add('paso-solapa');     // se abre la solapa
+    await espera(450);
+    overlay.classList.add('paso-detras');     // la solapa pasa detrás de la carta
+    await espera(250);
+    overlay.classList.add('paso-carta');      // sale la carta
+    await espera(1300);
+    overlay.classList.add('paso-salida');     // se desvanece todo
+    await espera(900);
+    terminar();
+  }, { once: true });
+</script>
+
+<style is:global>
+html.sobre-cerrado,html.sobre-cerrado body{overflow:hidden}
+
+.sobre-overlay{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(28px,6vh,48px);padding:24px;background:#efe0d2 url("/img/papel.jpg") center/900px auto;transition:opacity .9s ease,visibility .9s}
+.sobre-overlay::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(248,239,230,0) 40%,rgba(138,71,67,.16) 100%);pointer-events:none}
+.sobre-arriba{position:relative;letter-spacing:.34em;transition:opacity .6s}
+.sobre-abajo{position:relative;font-family:var(--display);font-style:italic;font-size:1.35rem;color:var(--terracota);animation:latido-texto 2.8s ease-in-out infinite;transition:opacity .4s}
+@keyframes latido-texto{0%,100%{opacity:.55}50%{opacity:1}}
+
+/* --- el sobre --- */
+.sobre-rosas{position:absolute;width:clamp(120px,36vw,190px);height:auto;opacity:.85;pointer-events:none;transition:opacity .6s}
+.sobre-rosas.r1{top:-10px;left:-10px}
+.sobre-rosas.r2{bottom:-10px;right:-10px;transform:scale(-1,-1)}
+.paso-solapa .sobre-rosas{opacity:.4}
+.sobre{position:relative;width:min(88vw,400px);aspect-ratio:3/2;perspective:1400px;filter:drop-shadow(0 18px 28px rgba(90,46,40,.22));transition:transform .9s ease,opacity .9s ease}
+.sobre-fondo{position:absolute;inset:0;border-radius:4px;background:#e8cfc1 url("/img/papel.jpg") center/700px auto;background-blend-mode:multiply;z-index:1}
+
+.sobre-carta{position:absolute;left:6%;right:6%;top:5%;height:90%;z-index:2;display:flex;flex-direction:column;align-items:center;padding-top:7%;background:#fbf5ee url("/img/papel.jpg") center/700px auto;border-radius:2px;box-shadow:inset 0 0 0 6px #fbf5ee,inset 0 0 0 7px rgba(178,99,95,.45),inset 0 0 0 10px #fbf5ee,inset 0 0 0 11px rgba(178,99,95,.25);transition:transform 1.2s cubic-bezier(.22,.8,.3,1)}
+.sobre-carta img{width:22%;height:auto}
+.carta-nombres{font-family:var(--display);font-style:italic;font-size:clamp(1.2rem,5.4vw,1.55rem);line-height:1.1;color:var(--terracota);margin-top:6px}
+.carta-fecha{font-size:.62rem;letter-spacing:.3em;color:var(--tinta);margin-top:4px}
+
+/* bolsillo delantero (forma de V) */
+.sobre-frente{position:absolute;inset:0;z-index:3;filter:drop-shadow(0 -1px 1.5px rgba(120,60,54,.28))}
+.sobre-frente i{position:absolute;inset:0;border-radius:4px;background:#f3e3d7 url("/img/papel.jpg") center/700px auto;clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+
+/* solapa superior */
+.sobre-solapa{position:absolute;left:0;right:0;top:0;height:100%;z-index:4;transform-origin:50% 0;transition:transform .8s cubic-bezier(.45,.05,.3,1);filter:drop-shadow(0 2px 2px rgba(120,60,54,.25))}
+.sobre-solapa i{position:absolute;inset:0;background:#efd9cb url("/img/papel.jpg") center/700px auto;clip-path:polygon(0 0,100% 0,50% 60%)}
+
+/* sello de lacre */
+.sello{position:absolute;z-index:5;left:50%;top:60%;width:clamp(70px,22vw,88px);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;border:0;padding:0;cursor:pointer;
+  border-radius:52% 48% 50% 50%/49% 53% 47% 51%;
+  background:radial-gradient(circle at 34% 28%,#cf8079 0,#ad5650 38%,#8a403b 72%,#6f2f2b 100%);
+  box-shadow:0 4px 10px rgba(60,26,22,.38),inset 0 2px 3px rgba(255,220,210,.35),inset 0 -3px 6px rgba(50,15,12,.35);
+  animation:latido-sello 2.8s ease-in-out infinite;transition:transform .35s ease,opacity .35s ease}
+.sello::before{content:"";position:absolute;inset:11%;border-radius:50%;border:1.5px solid rgba(246,230,216,.32);box-shadow:inset 0 1px 2px rgba(50,15,12,.35)}
+.sello::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(178,99,95,.45);animation:halo 2.8s ease-out infinite;pointer-events:none}
+.sello img{position:relative;width:56%;height:auto;opacity:.92;filter:drop-shadow(0 -1px 0 rgba(60,20,18,.35))}
+.sello:focus-visible{outline:2px solid var(--terracota-oscuro);outline-offset:6px}
+@keyframes latido-sello{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.04)}}
+@keyframes halo{0%{transform:scale(.92);opacity:0}30%{opacity:1}100%{transform:scale(1.35);opacity:0}}
+
+/* --- secuencia de apertura --- */
+.paso-sello .sello{animation:none;transform:translate(-50%,-50%) scale(1.25) rotate(-12deg);opacity:0}
+.paso-sello .sello::after{display:none}
+.paso-sello .sobre-abajo{animation:none;opacity:0}
+.paso-solapa .sobre-solapa{transform:rotateX(180deg)}
+.paso-solapa .sobre-arriba{opacity:0}
+.paso-detras .sobre-solapa{z-index:1}
+.paso-carta .sobre-carta{transform:translateY(-52%)}
+.paso-salida{opacity:0;visibility:hidden}
+.paso-salida .sobre{transform:translateY(-14px) scale(1.06)}
+.paso-salida .sobre-arriba{opacity:0}
+</style>
