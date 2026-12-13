@@ -35,6 +35,7 @@
   sello.focus({ preventScroll: true });
 
   const terminar = () => {
+    html.classList.add('abierta');
     overlay.remove();
     html.classList.remove('sobre-cerrado');
     window.dispatchEvent(new Event('invitacion:abierta'));
@@ -54,6 +55,7 @@
     overlay.classList.add('paso-carta');      // sale la carta
     await espera(1300);
     overlay.classList.add('paso-salida');     // se desvanece todo
+    html.classList.add('abierta');            // arranca la entrada de la portada
     await espera(900);
     terminar();
   }, { once: true });
