@@ -13,7 +13,7 @@ const ars = (n: number) => '$' + n.toLocaleString('es-AR');
     <div class="campo"><label class="t" for="nom">Nombre y apellido</label><input class="tx" id="nom" type="text" autocomplete="name"></div>
 
     <!-- Solo aparece si elige "Sí, confirmo" -->
-    <div class="solo-si" id="solo-si" data-ars={cubierto.ars} data-pen={cubierto.pen} inert>
+    <div class="solo-si" id="solo-si" data-ars={cubierto.ars} data-pen={cubierto.pen} hidden>
       <div class="solo-si-in">
         <fieldset><legend>¿Cuántos van a venir, contándote?</legend>
           <div class="cuantos">
@@ -72,11 +72,19 @@ const ars = (n: number) => '$' + n.toLocaleString('es-AR');
     const n = cuantos();
     totalEl.textContent = n > 1 ? `Para ${n} personas: ${pesos(ARS * n)} · S/ ${PEN * n}` : '';
   };
+  // Se muestra/oculta con "hidden" y solo se anima la altura (sin transparencias:
+  // en Safari de iPhone un fundido acá dejaba toda la sección lavada)
+  const quietoSi = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const mostrarSoloSi = () => {
     const si = v('asiste') === 'si';
-    soloSi.classList.toggle('abierto', si);
-    soloSi.inert = !si;
     (document.getElementById('campo-cancion') as HTMLElement).hidden = !si;
+    if (si === !soloSi.hidden) return;
+    soloSi.hidden = !si;
+    if (si && !quietoSi) {
+      soloSi.style.overflow = 'hidden';
+      soloSi.animate([{ height: '0px' }, { height: `${soloSi.scrollHeight}px` }], { duration: 550, easing: 'cubic-bezier(.3,.7,.2,1)' })
+        .finished.then(() => { soloSi.style.overflow = ''; }, () => { soloSi.style.overflow = ''; });
+    }
   };
   f.querySelectorAll('input[name=asiste]').forEach((r) => r.addEventListener('change', mostrarSoloSi));
   f.querySelectorAll('input[name=cuantos]').forEach((r) => r.addEventListener('change', actualizarTotal));
@@ -209,13 +217,11 @@ const ars = (n: number) => '$' + n.toLocaleString('es-AR');
 .confirma .nota{font-size:.82rem;opacity:.9;margin:16px 0 0;text-align:center;line-height:1.5}
 .confirma .err{color:#ffe3d6;font-size:.85rem;text-align:center;margin:10px 0 0;min-height:1.2em}
 .confirma .sub{font-size:.85rem;font-style:italic;opacity:.92;margin:4px 0 0;line-height:1.4}
-/* Bloque del cubierto (se despliega suave con la técnica de grid 0fr → 1fr) */
-.confirma .solo-si{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .6s cubic-bezier(.3,.7,.2,1),opacity .5s ease}
-.confirma .solo-si.abierto{grid-template-rows:1fr;opacity:1}
-.confirma .solo-si-in{overflow:hidden;min-height:0}
+/* Bloque del cubierto (se muestra con "hidden"; la altura se anima desde el script) */
+.confirma .solo-si[hidden]{display:none}
 .confirma .cuantos{display:flex;gap:8px;flex-wrap:wrap}
 .confirma .cuantos label{cursor:pointer}
-.confirma .cuantos input{position:absolute;opacity:0;width:1px;height:1px}
+.confirma .cuantos input{position:absolute;width:1px;height:1px;margin:-1px;padding:0;border:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);appearance:none;-webkit-appearance:none}
 .confirma .cuantos span{display:grid;place-items:center;width:40px;height:40px;border:1px solid rgba(246,230,216,.75);border-radius:50%;font-family:var(--display);font-style:italic;font-size:1.3rem;line-height:1;transition:background .25s,color .25s}
 .confirma .cuantos input:checked+span{background:var(--crema);color:var(--terracota-oscuro)}
 .confirma .cuantos input:focus-visible+span{outline:2px solid var(--crema);outline-offset:2px}
