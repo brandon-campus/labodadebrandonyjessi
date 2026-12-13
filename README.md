@@ -20,16 +20,17 @@ npm run preview   # sirve dist/ para revisarla
 | Colores, fuentes, título y vista previa al compartir | `src/layouts/Base.astro`, `src/pages/index.astro` |
 | Fotos (se optimizan solas al hacer build) | `src/assets/` |
 | Texturas, SVG y adornos | `public/img/` |
-| Imagen que aparece al compartir el link | `public/og.jpg` (1200×630) |
-| Dominio | `site` en `astro.config.mjs` |
+| Imagen que aparece al compartir el link | `public/og-invitacion.jpg` (1200×630; diseño en `referencia/tarjeta-compartir.html`). Si se cambia, cambiarle también el nombre: WhatsApp guarda la anterior en memoria |
+| Dominio | En Vercel se toma solo; el de respaldo está en `astro.config.mjs` |
 
 `referencia/` tiene el HTML original del artefacto, para comparar.
 
-## Publicar en Vercel con dominio propio
+## Publicar en Vercel con dominio propio (jessicaybrandon.com)
 
-1. Subir el proyecto a un repositorio de GitHub.
-2. En vercel.com → *Add New Project* → importar el repositorio. Detecta Astro solo; no hace falta configurar nada.
-3. En el proyecto → *Settings → Domains* → agregar el dominio (ej. `brandonyjessica.com` y `www.brandonyjessica.com`).
-4. En el proveedor donde compraste el dominio, cargar los registros DNS que indica Vercel.
-5. Si el dominio final no es `brandonyjessica.com`, cambiarlo en `astro.config.mjs` (lo usa la vista previa de WhatsApp).
-6. Probar mandando el link por WhatsApp. Si la vista previa no aparece, revisarla en https://www.opengraph.xyz.
+El proyecto ya está en Vercel y se publica solo con cada cambio que llega a GitHub.
+
+1. En vercel.com → el proyecto → *Settings → Domains* → agregar `jessicaybrandon.com`. Aceptar también `www.jessicaybrandon.com` redirigiendo al principal.
+2. En el proveedor donde se compró el dominio, cargar los registros DNS que indica Vercel (normalmente un **A** para `@` y un **CNAME** para `www`).
+3. Cuando Vercel lo marque como válido, volver a publicar (*Deployments → ⋯ → Redeploy*). Así la vista previa de WhatsApp pasa a usar el dominio nuevo; `astro.config.mjs` lo toma solo de Vercel.
+4. Opcional: redirigir `labodadebrandonyjessi.vercel.app` a `jessicaybrandon.com` para que los links viejos sigan funcionando.
+5. Probar mandando el link por WhatsApp. Si la vista previa no aparece, revisarla en https://www.opengraph.xyz.
