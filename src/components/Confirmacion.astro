@@ -1,0 +1,70 @@
+---
+import { whatsapp, fechaLimite } from '../data/boda';
+---
+<section class="confirma" aria-label="Confirmá tu asistencia">
+  <img class="deco e1" src="/img/vid_esq_crema.png" alt="">
+  <img class="deco e2" src="/img/vid_esq_crema.png" alt="">
+  <form id="rsvp" novalidate data-wa={whatsapp}>
+    <fieldset><legend>¿Contamos con vos?</legend>
+      <label class="op"><input type="radio" name="asiste" value="si"> Sí, confirmo</label>
+      <label class="op"><input type="radio" name="asiste" value="no"> Lamentablemente no puedo asistir</label>
+    </fieldset>
+    <div class="campo"><label class="t" for="nom">Nombre y apellido</label><input class="tx" id="nom" type="text" autocomplete="name"></div>
+    <fieldset><legend>¿Necesitás traslado?</legend>
+      <label class="op"><input type="radio" name="micro" value="Sí"> Sí, por favor</label>
+      <label class="op"><input type="radio" name="micro" value="No"> No, gracias</label>
+      <p class="sub">Si lo necesitás, nos comunicaremos con vos para contarte cómo va a ser.</p>
+    </fieldset>
+    <div class="campo"><label class="t" for="nota">Algo que tengamos que saber</label><textarea id="nota"></textarea></div>
+    <button class="btn" type="submit">Enviar por WhatsApp</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+  <p class="nota">Vamos a tener en cuenta a quienes nos confirmen. Si no recibimos tu confirmación, entenderemos que no vas a poder acompañarnos.</p>
+  <p class="limite"><span>Fecha límite</span>{fechaLimite}</p>
+</section>
+
+<script>
+  const f = document.getElementById('rsvp') as HTMLFormElement;
+  const er = document.getElementById('err') as HTMLElement;
+  const WA = f.dataset.wa;
+  const v = (n: string) => (f.querySelector<HTMLInputElement>(`input[name=${n}]:checked`)?.value ?? '');
+
+  f.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const nom = (document.getElementById('nom') as HTMLInputElement).value.trim();
+    const a = v('asiste');
+    if (!a || !nom) { er.textContent = 'Completá si venís y tu nombre y apellido.'; return; }
+    er.textContent = '';
+    const m = ['Hola! Soy ' + nom + '.'];
+    m.push(a === 'si' ? 'Confirmo mi asistencia.' : 'Lamentablemente no puedo asistir.');
+    if (v('micro')) m.push('¿Necesito traslado?: ' + v('micro') + '.');
+    const n = (document.getElementById('nota') as HTMLTextAreaElement).value.trim();
+    if (n) m.push('Aclaración: ' + n);
+    window.open('https://wa.me/' + WA + '?text=' + encodeURIComponent(m.join('\n')), '_blank', 'noopener');
+  });
+</script>
+
+<style is:global>
+.confirma{position:relative;background-color:var(--terracota);background-image:url("/img/papel.jpg");background-blend-mode:multiply;background-size:900px auto;color:var(--crema);padding:64px 26px 66px;text-align:center}
+.confirma>.deco.e1{top:-4px;left:-8px;width:120px}
+.confirma>.deco.e2{top:-4px;right:-8px;width:120px;transform:scaleX(-1)}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--crema);background:var(--crema);color:var(--terracota-oscuro);padding:14px 28px;border-radius:999px;font:inherit;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 8px 22px rgba(60,26,22,.28);transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--crema)}
+.btn:focus-visible{outline-color:var(--crema)}
+.confirma .limite{margin-top:30px;font-family:var(--display);font-style:italic;font-size:1.5rem;line-height:1.2}
+.confirma .limite span{display:block;font-family:var(--texto);font-style:normal;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;opacity:.85;margin-bottom:6px}
+.confirma form{max-width:340px;margin:0 auto;text-align:left}
+.confirma fieldset{border:0;margin:0 0 18px;padding:0}
+.confirma legend,.confirma label.t{display:block;padding:0;margin:0 0 8px;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--crema)}
+.confirma .op{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1rem;cursor:pointer}
+.confirma .op input{appearance:none;-webkit-appearance:none;flex:none;width:18px;height:18px;margin:0;border:1px solid var(--crema);border-radius:50%;background:transparent;display:grid;place-items:center;cursor:pointer}
+.confirma .op input:checked{background:var(--crema);box-shadow:inset 0 0 0 3px var(--terracota)}
+.confirma .op input:focus-visible,.confirma input.tx:focus-visible,.confirma textarea:focus-visible{outline:2px solid var(--crema);outline-offset:2px}
+/* margin-bottom reemplaza los estilos en línea del original en el input y el textarea */
+.confirma input.tx,.confirma textarea{width:100%;box-sizing:border-box;border:1px solid rgba(246,230,216,.9);border-radius:12px;background:rgba(248,239,230,.96);color:var(--tinta);font:inherit;font-size:1rem;padding:12px 14px;margin-bottom:18px}
+.confirma textarea{min-height:76px;resize:vertical}
+.confirma form .btn{width:100%;margin-top:6px}
+.confirma .nota{font-size:.82rem;opacity:.9;margin:16px 0 0;text-align:center;line-height:1.5}
+.confirma .err{color:#ffe3d6;font-size:.85rem;text-align:center;margin:10px 0 0;min-height:1.2em}
+.confirma .sub{font-size:.85rem;font-style:italic;opacity:.92;margin:4px 0 0;line-height:1.4}
+</style>

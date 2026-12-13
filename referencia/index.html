@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brandon y Jessica (Copy)</title>
+<meta name="claude:search" content="Invitación de casamiento digital de Brandon y Jessica, en una sola página para recorrer desde el celular. Tiene portada con foto, carrusel de fotos con marcos vintage, línea de tiempo con civil, ceremonia y celebración, vestimenta, confirmación de asistencia y opciones de transporte. Estilo romántico y vintage, con rosas y orquídeas dibujadas a línea en tonos terracota y crema.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Plan: papel acuarela crema, terracota de la invitación impresa, rosas y orquídeas de línea fina.
+   Una sola columna de celular, secciones con marquitos vintage. */
+:root{
+  --terracota:#b2635f; --terracota-oscuro:#8a4743; --rosa-palo:#dcaaa2; --crema:#f6e6d8; --papel:#f8efe6; --tinta:#4a3d39;
+  --display:"Cormorant Garamond","Times New Roman",serif; --texto:"Libre Caslon Text",Georgia,serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:#efe0d2 url("img/papel.jpg") center top/900px auto;color:var(--tinta);font-family:var(--texto);font-size:16px;line-height:1.75}
+img,svg{display:block;max-width:100%}
+.page{max-width:480px;margin:0 auto;background:var(--papel) url("img/papel.jpg") center top/900px auto;box-shadow:0 0 60px rgba(120,70,60,.18);overflow:hidden}
+.ln{fill:var(--terracota);fill-opacity:.07;stroke:var(--terracota);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.ln *{fill:inherit}
+.rg{fill:none;stroke:var(--terracota);stroke-width:1.5;stroke-linecap:round}
+h1,h2,h3{font-weight:500;text-wrap:balance}
+h2{font-family:var(--display);font-style:italic;font-size:2.4rem;line-height:1.1;color:var(--terracota);text-align:center}
+.caps{font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--terracota)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--terracota-oscuro);outline-offset:3px}
+.deco{position:absolute;pointer-events:none;user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+
+<symbol id="i-anillos" viewBox="0 0 64 64"><g class="rg"><path d="M29.20 45.00A14 14 0 1 1 34.37 41.40"/><path d="M34.80 19.00A14 14 0 1 1 29.63 22.60"/></g></symbol>
+
+
+
+
+<symbol id="i-micro" viewBox="0 0 64 64"><g class="ln"><path d="M8 14Q8 10 12 10H52Q56 10 56 14V46H8Z"/><path d="M8 32H56"/><path d="M13 16H26V28H13ZM30 16H43V28H30ZM47 16H52V28H47Z"/><path d="M8 40H56"/><path d="M8 46V50H56V46"/><circle cx="19" cy="50" r="5"/><circle cx="45" cy="50" r="5"/><path d="M26 42H38"/></g></symbol><symbol id="i-auto" viewBox="0 0 64 64"><g class="ln"><path d="M16 34L22 22H42L48 34"/><path d="M32 22V34"/><path d="M6 34H58Q61 34 61 37V47H3V37Q3 34 6 34Z"/><circle cx="17" cy="47" r="6" style="fill:#fcf6f0;fill-opacity:1"/><circle cx="47" cy="47" r="6" style="fill:#fcf6f0;fill-opacity:1"/><path d="M6 39H11M53 39H58"/><rect x="47" y="5" width="13" height="13" rx="3"/><path d="M51.5 15V8.5H54.5Q57 8.5 57 11Q57 13.5 54.5 13.5H51.5"/></g></symbol></defs></svg>
+
+<main class="page">
+
+<!-- 1. PORTADA -->
+<style>
+.hero{position:relative;aspect-ratio:3/5;background:#5b4a3f;color:var(--crema)}
+.hero>img.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,36,30,.55) 0,rgba(60,36,30,0) 22%,rgba(60,36,30,0) 38%,rgba(96,48,44,.78) 74%,rgba(110,54,50,.92) 100%)}
+.hero .top{position:absolute;z-index:2;top:7%;left:0;right:0;text-align:center}
+.hero .top .caps{color:var(--crema);font-size:.76rem;letter-spacing:.34em}
+.cal{position:absolute;z-index:3;bottom:3.2%;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;text-align:center}
+.cal summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.55em;padding:.55em 1.2em;border:1px solid rgba(246,230,216,.75);border-radius:999px;background:rgba(96,48,44,.38);backdrop-filter:blur(3px);color:var(--crema);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+.cal summary::-webkit-details-marker{display:none}
+.cal summary svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round}
+.cal-menu{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:86vw;background:rgba(248,239,230,.96);border-radius:14px;padding:6px;box-shadow:0 8px 24px rgba(60,30,26,.35)}
+.cal-menu a{display:block;padding:.6em 1.2em;color:var(--tinta);text-decoration:none;border-radius:10px}
+.cal-menu a+a{border-top:1px solid rgba(178,99,95,.25)}
+.cal-menu b{display:block;font-weight:600;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terracota-oscuro)}
+.cal-menu span{font-size:.9rem;font-style:italic}
+.hero .nombres{position:absolute;z-index:2;left:50%;bottom:16.5%;width:76%;transform:translateX(-50%);filter:drop-shadow(0 2px 14px rgba(70,30,26,.45))}
+.hero .fecha{position:absolute;z-index:2;left:0;right:0;bottom:10.5%;text-align:center;font-size:.82rem;letter-spacing:.3em;text-transform:uppercase}
+.hero .fecha span{display:inline-block;padding:0 .9em}
+.hero .fecha span+span{border-left:1px solid rgba(246,230,216,.6)}
+</style>
+<header class="hero">
+  <img class="foto" src="img/portada.jpg" alt="Brandon y Jessica sentados en una escalera de piedra, sonriendo" width="1200" height="1797" fetchpriority="high">
+  <div class="top"><p class="caps">¡Nos casamos!</p></div>
+  <details class="cal"><summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Guardar en calendario</summary><div class="cal-menu"><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Civil%20%C2%B7%20Brandon%20y%20Jessica&amp;dates=20270114T160000/20270114T170000&amp;ctz=America/Argentina/Buenos_Aires&amp;location=Registro%20Civil%20Central%2C%20Uruguay%20753%2C%20CABA&amp;details=Boda%20de%20Brandon%20y%20Jessica" target="_blank" rel="noopener"><b>Civil</b><span>Jueves 14 de enero · 16:00 h</span></a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Ceremonia%20%C2%B7%20Brandon%20y%20Jessica&amp;dates=20270116T120000/20270116T133000&amp;ctz=America/Argentina/Buenos_Aires&amp;location=Catedral%20de%20Mi%20Familia%2C%20Av.%2014%20n.%C2%BA%203722%2C%20Berazategui&amp;details=Boda%20de%20Brandon%20y%20Jessica" target="_blank" rel="noopener"><b>Ceremonia</b><span>Sábado 16 de enero · 12:00 h</span></a><a href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=Celebraci%C3%B3n%20%C2%B7%20Brandon%20y%20Jessica&amp;dates=20270116T140000/20270116T200000&amp;ctz=America/Argentina/Buenos_Aires&amp;location=Chacra%20Los%20Pinos%2C%20Diagonal%20434%20esquina%20213%20B%2C%20El%20Pato&amp;details=Boda%20de%20Brandon%20y%20Jessica" target="_blank" rel="noopener"><b>Celebración</b><span>Sábado 16 de enero · 14:00 h</span></a></div></details>
+  <h1 class="nombres"><img src="img/nombres_crema.svg" alt="Brandon y Jessica" width="623" height="439"></h1>
+  <p class="fecha"><span>16</span><span>enero</span><span>2027</span></p>
+</header>
+
+<!-- 2. TEXTO -->
+<style>
+.bienvenida{position:relative;padding:56px 26px 64px}
+.marco{position:relative;border:1px solid rgba(178,99,95,.55);border-top-color:transparent;padding:3px;margin:0}
+.marco::before{content:"";position:absolute;inset:3px;border:1px solid rgba(178,99,95,.3);border-top-color:transparent;pointer-events:none}
+.marco .tope{position:absolute;top:-1px;height:4px;width:calc(50% - 128px);border-top:1px solid rgba(178,99,95,.55);border-bottom:1px solid rgba(178,99,95,.3);box-sizing:border-box;border-bottom-width:0;pointer-events:none}
+.marco .tope::after{content:"";position:absolute;left:0;right:0;top:3px;border-top:1px solid rgba(178,99,95,.3)}
+.marco .tope.i{left:-1px}.marco .tope.d{right:-1px}
+.marco>.interior{position:relative;padding:92px 26px 70px;text-align:center}
+.orq{position:absolute;top:-44px;left:50%;width:250px;transform:translateX(-50%);height:auto}
+.orq-wrap{position:absolute;top:-52px;left:50%;width:250px;margin-left:-125px;aspect-ratio:340/208}
+.orq-wrap img.o{position:absolute;inset:0;width:100%;height:100%}
+.orq-wrap img.m{position:absolute;left:29%;top:27%;width:33%;height:auto;opacity:.95}
+.bienvenida .lema{font-family:var(--display);font-style:italic;font-size:1.65rem;line-height:1.3;color:var(--tinta);margin-bottom:22px}
+.bienvenida p+p{margin-top:16px}
+.bienvenida p{font-size:.98rem;color:var(--tinta);max-width:34ch;margin-inline:auto}
+.bienvenida p.versiculo{font-family:var(--display);font-style:italic;font-size:1.47rem;line-height:1.35;color:var(--terracota);margin-top:22px!important;max-width:22ch!important}
+.bienvenida p.versiculo span{display:block;margin-top:6px;font-family:var(--texto);font-style:normal;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--tinta);opacity:.85}
+.bienvenida .rosas-bi{position:absolute;right:-16px;bottom:-16px;width:116px;transform:scale(-1,-1);opacity:.9}
+.bienvenida .rosas-ai{position:absolute;left:-14px;bottom:-14px;width:0}
+.firma{font-family:var(--display);font-style:italic;font-size:1.4rem;color:var(--terracota);margin-top:22px}
+</style>
+<section class="bienvenida" aria-labelledby="bienv">
+  <div class="marco">
+    <span class="tope i" aria-hidden="true"></span><span class="tope d" aria-hidden="true"></span>
+    <div class="orq-wrap" aria-hidden="true"><img class="o" src="img/orquideas.png" alt=""><img class="m" src="img/monograma_terracota.svg" alt=""></div>
+    <div class="interior">
+      <h2 id="bienv" class="lema" style="text-align:center;color:var(--tinta);font-size:1.65rem">Con mucha alegría, te invitamos a acompañarnos en nuestra boda</h2>
+      <p>Dios está escribiendo nuestra historia y uniendo nuestras vidas. Por eso, queremos que seas parte de este capítulo especial.</p>
+      <p class="versiculo">“… Un cordel de tres hilos no se rompe fácilmente”.<span>Eclesiastés 4:12</span></p>
+    </div>
+    <img class="deco rosas-bi" src="img/esq_rosas.png" alt="" aria-hidden="true">
+  </div>
+</section>
+
+<!-- 3. NUESTRO DIA: banda de foto + linea del tiempo -->
+<style>
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.banda{position:relative;aspect-ratio:4/5;overflow:hidden;background:#6b4a40}
+.banda .sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:pasar 9s infinite}
+.banda .sl:nth-of-type(1){animation-delay:-.6s;object-position:50% 25%}
+.banda .sl:nth-of-type(2){animation-delay:2.4s;object-position:50% 30%}
+.banda .sl:nth-of-type(3){animation-delay:5.4s;object-position:50% 30%}
+@keyframes pasar{0%{opacity:0}7%{opacity:1}33%{opacity:1}40%{opacity:0}100%{opacity:0}}
+.banda::after{content:"";position:absolute;inset:14px;border:1px solid rgba(246,230,216,.75);pointer-events:none;z-index:2}
+.itinerario{--fondo:#efd8cf;position:relative;padding:52px 26px 44px;background:var(--fondo) url("img/fondo_rosa.jpg") center top/100% auto repeat-y}
+.linea{position:relative;list-style:none;display:flex;flex-direction:column;gap:6px}
+.paso{position:relative;text-align:center;padding:0 8px 34px}
+.paso:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:2px;height:30px;border-left:1px dashed rgba(178,99,95,.7)}
+.paso .ico{position:relative;z-index:1;width:232px;height:150px;margin:0 auto 16px;border-radius:50%;overflow:hidden;background:transparent;border:1px solid rgba(178,99,95,.6);box-shadow:0 0 0 5px var(--fondo),0 0 0 6px rgba(178,99,95,.35);display:grid;place-items:center}
+.paso .ico img{display:block;max-width:none;height:auto}
+.paso .caps{font-size:.97rem;letter-spacing:.24em}
+.paso .dia{font-family:var(--display);font-style:italic;font-size:1.7rem;line-height:1.15;color:var(--tinta);margin-top:8px}
+.paso .hora{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terracota);margin-top:6px}
+.paso .lugar{font-weight:700;font-size:.98rem;margin-top:14px}
+.paso .dir{font-size:.9rem;opacity:.88}
+.paso a.mapa{display:inline-block;margin-top:10px;padding:5px 13px;border:1px solid var(--terracota);border-radius:999px;color:var(--terracota);text-decoration:none;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;background:rgba(252,246,240,.85);transition:background .2s,color .2s}
+.paso a.mapa:hover{background:var(--terracota);color:var(--crema)}
+</style>
+<section aria-labelledby="itin-t">
+  <h2 id="itin-t" class="sr">Nuestro día</h2>
+  <div class="banda" role="img" aria-label="Fotos de Brandon y Jessica que se van pasando solas">
+    <img class="sl" src="img/foto1.jpg" alt="" width="960" height="1200">
+    <img class="sl" src="img/foto2.jpg" alt="" width="960" height="1200" loading="lazy">
+    <img class="sl" src="img/foto3.jpg" alt="" width="960" height="1200" loading="lazy">
+  </div>
+  <div class="itinerario">
+    <ol class="linea">
+      <li class="paso">
+        <div class="ico"><img src="img/civil_ov.webp" alt="Registro Civil Central" width="232" height="150" style="width:232px;height:150px" loading="lazy"></div>
+        <p class="caps">Civil</p>
+        <p class="dia">Jueves 14 de enero</p>
+        <p class="hora">16:00 h</p>
+        <p class="lugar">Registro Civil Central</p>
+        <p class="dir">Uruguay 753, CABA</p>
+        <a class="mapa" href="https://www.google.com/maps/search/?api=1&query=Registro+Civil+Central+Uruguay+753+Buenos+Aires" target="_blank" rel="noopener">Ver en el mapa</a>
+      </li>
+      <li class="paso">
+        <div class="ico"><img src="img/iglesia_ov.webp" alt="Iglesia" width="232" height="150" style="width:232px;height:150px" loading="lazy"></div>
+        <p class="caps">Ceremonia</p>
+        <p class="dia">Sábado 16 de enero</p>
+        <p class="hora">12:00 h</p>
+        <p class="lugar">Catedral de Mi Familia</p>
+        <p class="dir">Av. 14 n.º 3722, Berazategui</p>
+        <a class="mapa" href="https://maps.app.goo.gl/kkmttju4gMXtR3AP6" target="_blank" rel="noopener">Ver en el mapa</a>
+      </li>
+      <li class="paso">
+        <div class="ico"><img src="img/celebracion_ov.webp" alt="Chacra Los Pinos" width="232" height="150" style="width:232px;height:150px" loading="lazy"></div>
+        <p class="caps">Celebración</p>
+        <p class="dia">Sábado 16 de enero</p>
+        <p class="hora">14:00 h</p>
+        <p class="lugar">Chacra Los Pinos</p>
+        <p class="dir">Diagonal 434 esquina 213 B, El Pato</p>
+        <a class="mapa" href="https://www.google.com/maps/search/?api=1&query=Chacra+Los+Pinos+Diagonal+434+y+213+El+Pato+Berazategui" target="_blank" rel="noopener">Ver en el mapa</a>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- 4. VESTIMENTA -->
+<style>
+.vestimenta{position:relative;background:#fcf8f3;padding:46px 22px 58px;text-align:center}
+.vestimenta .div{display:block;margin:0 auto 22px;width:210px}
+.vestimenta .intro{font-size:.95rem;max-width:32ch;margin:10px auto 6px}
+.vestimenta .tag{display:inline-block;margin:6px 0 30px;padding:6px 16px;border:1px solid rgba(178,99,95,.6);border-radius:999px;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--terracota)}
+.grupo+.grupo{margin-top:34px}
+.opc{margin:-6px 0 14px;font-size:.72rem;letter-spacing:.24em;text-transform:uppercase;color:var(--terracota)}
+.grupo h3{font-family:var(--display);font-style:italic;font-size:1.7rem;color:var(--tinta);margin-bottom:14px;display:flex;align-items:center;gap:12px;justify-content:center}
+.grupo h3::before,.grupo h3::after{content:"";height:1px;width:42px;background:rgba(178,99,95,.5)}
+.looks{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.look{position:relative;background:#f9efe8;border:1px solid rgba(178,99,95,.4);border-radius:90px 90px 6px 6px;padding:26px 12px 18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;min-height:150px}
+.look::before{content:"";position:absolute;inset:4px;border:1px solid rgba(178,99,95,.22);border-radius:86px 86px 3px 3px;pointer-events:none}
+.look .ilus{width:100%;display:flex;justify-content:center}
+.look .ilus:empty{display:none}
+.look .ilus img{height:250px;width:auto;max-width:100%;object-fit:contain}
+.look p{font-family:var(--display);font-style:italic;font-size:1.12rem;line-height:1.3;max-width:16ch}
+.look.ancho{grid-column:1/-1;border-radius:6px;min-height:0}
+.look.ancho::before{border-radius:3px}
+.look.ancho p{max-width:30ch}
+</style>
+<section class="vestimenta" aria-labelledby="vest-t">
+  <img class="div" src="img/divisor.png" alt="">
+  <h2 id="vest-t">Dress code</h2>
+  <p class="tag">Elegante</p>
+  <div class="grupo">
+    <h3>Ellos</h3>
+    <div class="looks">
+      <figure class="look"><div class="ilus"><img src="img/look1.webp" alt="Hombre con saco beige, camisa blanca, pantalón beige y zapatos marrones" width="192" height="560" loading="lazy"></div><p>Camisa, pantalón de vestir, saco y zapatos de vestir. Corbata opcional</p></figure>
+      <figure class="look"><div class="ilus"><img src="img/look3.webp" alt="Hombre con camisa celeste, pantalón beige y zapatos marrones" width="192" height="560" loading="lazy"></div><p>Camisa, pantalón de vestir y zapatos de vestir. Corbata opcional</p></figure>
+    </div>
+  </div>
+  <div class="grupo">
+    <h3>Ellas</h3>
+    <div class="looks">
+      <figure class="look"><div class="ilus"><img src="img/look2.webp" alt="Mujer con vestido celeste hasta la rodilla y sandalias de taco ancho" width="192" height="560" loading="lazy"></div><p>Vestido sin brillos pero elegante</p></figure>
+      <figure class="look"><div class="ilus"><img src="img/look4.webp" alt="Mujer con vestido rosa suelto y sandalias de taco ancho" width="192" height="560" loading="lazy"></div><p>No usar color blanco, beige o similares (están reservados solo para la novia)</p></figure>
+    </div>
+  </div>
+</section>
+
+<!-- REGALOS -->
+<style>
+.regalos{position:relative;padding:50px 24px 56px;text-align:center;background-color:#f4e2e3;background-image:url("img/papel.jpg");background-blend-mode:multiply;background-size:900px auto}
+.regalos .avion{display:block;width:96px;height:auto;margin:0 auto 14px;fill:none;stroke:var(--terracota);stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round}
+.regalos p{max-width:31ch;margin:16px auto 0;font-size:1.05rem;line-height:1.55;color:var(--tinta)}
+.regalos details{max-width:340px;margin:28px auto 0;text-align:left;border-top:1px solid rgba(178,99,95,.45);border-bottom:1px solid rgba(178,99,95,.45)}
+.regalos summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:16px 4px;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--terracota-oscuro)}
+.regalos summary::-webkit-details-marker{display:none}
+.regalos summary::after{content:"+";font-size:1.5rem;letter-spacing:0;line-height:1;transition:transform .2s}
+.regalos details[open] summary::after{content:"\2212"}
+.regalos .datos{padding:2px 4px 20px;font-size:.98rem;line-height:1.5;color:var(--tinta)}
+.regalos .datos h3{font-family:var(--display);font-style:italic;font-weight:500;font-size:1.5rem;color:var(--terracota);margin:14px 0 6px}
+.regalos .datos h3{display:flex;align-items:center;gap:10px}
+.regalos .flag{flex:none;width:30px;height:20px;border-radius:3px;box-shadow:0 0 0 1px rgba(74,61,57,.25)}
+.regalos .datos h3:first-child{margin-top:4px}
+.regalos .datos .k{display:block;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terracota-oscuro);margin-top:10px}
+.regalos .datos .v{display:block;font-size:1.05rem;word-break:break-all;user-select:all;-webkit-user-select:all}
+</style>
+<section class="regalos" aria-labelledby="reg-t">
+  <svg class="avion" viewBox="0 0 100 100" aria-hidden="true"><rect x="16" y="42" width="68" height="46" rx="2"/><rect x="11" y="30" width="78" height="14" rx="2"/><path d="M50 30v58M50 30C42 12 22 10 26 22c3 8 18 8 24 8zM50 30c8-18 28-20 24-8-3 8-18 8-24 8z"/></svg>
+  <h2 id="reg-t">Regalos</h2>
+  <p>El mejor regalo que podemos recibir es contar con tu presencia en el día más especial de nuestra historia.</p>
+  <p>Pero si aun así deseás hacernos un regalo, te dejamos nuestros datos para colaborar con nuestra luna de miel y con el comienzo de nuestra vida juntos.</p>
+  <details>
+    <summary>Podés hacerlo acá</summary>
+    <div class="datos">
+      <h3><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Bandera de Perú"><rect width="30" height="20" fill="#fff"/><rect width="10" height="20" fill="#d91023"/><rect x="20" width="10" height="20" fill="#d91023"/></svg>Perú</h3>
+      <span class="k">Transferencia bancaria · BCP</span>
+      <span class="k">Número de cuenta BCP Soles</span><span class="v">21576511776017</span>
+      <span class="k">Cuenta interbancaria</span><span class="v">00221517651177601720</span>
+      <span class="k">Titular</span><span class="v">Brandon Candia Bocangel</span>
+      <h3><svg class="flag" viewBox="0 0 30 20" role="img" aria-label="Bandera de Argentina"><rect width="30" height="20" fill="#74acdf"/><rect y="6.67" width="30" height="6.66" fill="#fff"/><circle cx="15" cy="10" r="2.1" fill="#f6b40e"/></svg>Argentina</h3>
+      <span class="k">Alias</span><span class="v">jessiybrandon</span>
+    </div>
+  </details>
+</section>
+
+<!-- 6. COMO LLEGAR -->
+<style>
+.transporte{position:relative;padding:50px 22px 60px;text-align:center;background:#ecdecf url("img/fondo_crema.jpg") center top/100% auto repeat-y}
+.transporte h2{margin:34px 0 4px}
+.chacra{margin:0 -6px}
+.chacra img{width:100%;height:auto;mix-blend-mode:multiply}
+.chacra figcaption{display:flex;flex-direction:column;gap:2px;margin-top:2px}
+.chacra .nom{font-family:var(--display);font-style:italic;font-size:1.5rem;line-height:1.1;color:var(--terracota)}
+.chacra .dir{font-size:.8rem;opacity:.85}
+.opciones{display:grid;gap:16px;margin-top:22px}
+.opcion{position:relative;background:rgba(252,246,240,.93);border:1px solid rgba(178,99,95,.45);border-radius:6px;padding:20px 18px 22px;display:flex;flex-direction:column;align-items:center;gap:14px}
+.opcion::before{content:"";position:absolute;inset:5px;border:1px solid rgba(178,99,95,.25);border-radius:3px;pointer-events:none}
+.opcion .cab{display:flex;align-items:center;gap:14px}
+.opcion .ico{width:64px;height:64px;border-radius:50%;border:1px solid rgba(178,99,95,.55);display:grid;place-items:center;box-shadow:0 0 0 3px rgba(252,246,240,.93),0 0 0 4px rgba(178,99,95,.3)}
+.opcion .ico svg{width:44px;height:44px}
+.opcion h3{font-family:var(--display);font-style:italic;font-size:1.9rem;color:var(--terracota);line-height:1}
+.opcion p{font-size:.95rem;line-height:1.55}
+.opcion p.chica{font-size:.8rem;max-width:30ch;opacity:.9}
+.tramos{list-style:none;display:flex;flex-direction:column;gap:10px;width:100%;max-width:290px}
+.tramos li{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:8px}
+.tramos .p{padding:7px 12px;border:1px solid rgba(178,99,95,.55);border-radius:999px;background:#fff9f3;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terracota)}
+.tramos .via{position:relative;height:0;border-top:1.5px dashed rgba(178,99,95,.7)}
+.tramos .via::after{content:"";position:absolute;right:-1px;top:-5px;width:8px;height:8px;border-top:1.5px solid var(--terracota);border-right:1.5px solid var(--terracota);transform:rotate(45deg)}
+.wsp{display:inline-flex;align-items:center;gap:10px;margin-top:2px;padding:11px 20px;border-radius:999px;background:var(--terracota);color:var(--crema);text-decoration:none;font-size:.9rem;letter-spacing:.08em;transition:background .2s}
+.wsp:hover{background:var(--terracota-oscuro)}
+.wsp svg{width:22px;height:22px;fill:currentColor;stroke:none}
+.transporte .inv{max-width:30ch;margin:22px auto 0;text-align:center;font-size:1.08rem;color:var(--tinta);line-height:1.5}
+.transporte .inv.it{font-style:italic;font-size:1.08rem}
+.transporte .inv+.inv{margin-top:14px}
+</style>
+<section class="transporte" aria-label="Dónde es la celebración">
+  <figure class="chacra">
+    <img src="img/chacra.webp" alt="Ilustración en acuarela de Chacra Los Pinos, con palmeras, árboles y la casa de frente" width="960" height="540" loading="lazy">
+    <figcaption><span class="nom">Chacra Los Pinos</span><span class="dir">Diagonal 434 esquina 213 B, El Pato</span></figcaption>
+  </figure>
+  <p class="inv it">Esta celebración es solo para familia y nuestros amigos más cercanos.</p>
+  <p class="inv">Será un día muy especial y es muy importante para nosotros saber si vas a poder acompañarnos.</p>
+</section>
+
+<!-- 5. CONFIRMACION -->
+<style>
+.confirma{position:relative;background-color:var(--terracota);background-image:url("img/papel.jpg");background-blend-mode:multiply;background-size:900px auto;color:var(--crema);padding:64px 26px 66px;text-align:center}
+.confirma h2{color:var(--crema)}
+.confirma>.deco.e1{top:-4px;left:-8px;width:120px}
+.confirma>.deco.e2{top:-4px;right:-8px;width:120px;transform:scaleX(-1)}
+.confirma .lead{font-size:1.08rem;max-width:30ch;margin:0 auto 30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--crema);background:var(--crema);color:var(--terracota-oscuro);padding:14px 28px;border-radius:999px;font:inherit;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;text-decoration:none;cursor:pointer;box-shadow:0 8px 22px rgba(60,26,22,.28);transition:background .2s,color .2s}
+.btn:hover{background:transparent;color:var(--crema)}
+.btn:focus-visible{outline-color:var(--crema)}
+.confirma .limite{margin-top:30px;font-family:var(--display);font-style:italic;font-size:1.5rem;line-height:1.2}
+.confirma .limite span{display:block;font-family:var(--texto);font-style:normal;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;opacity:.85;margin-bottom:6px}
+.confirma h2.vis{font-family:var(--display);font-style:italic;font-weight:500;font-size:2.4rem;line-height:1.05;margin:0 0 14px}
+.confirma .aviso{font-size:.95rem;max-width:32ch;margin:0 auto 26px;opacity:.95}
+.confirma form{max-width:340px;margin:0 auto;text-align:left}
+.confirma fieldset{border:0;margin:0 0 18px;padding:0}
+.confirma legend,.confirma label.t{display:block;padding:0;margin:0 0 8px;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--crema)}
+.confirma .op{display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1rem;cursor:pointer}
+.confirma .op input{appearance:none;-webkit-appearance:none;flex:none;width:18px;height:18px;margin:0;border:1px solid var(--crema);border-radius:50%;background:transparent;display:grid;place-items:center;cursor:pointer}
+.confirma .op input[type=checkbox]{border-radius:4px}
+.confirma .op input:checked{background:var(--crema);box-shadow:inset 0 0 0 3px var(--terracota)}
+.confirma .op input:focus-visible,.confirma input.tx:focus-visible,.confirma select:focus-visible,.confirma textarea:focus-visible{outline:2px solid var(--crema);outline-offset:2px}
+.confirma input.tx,.confirma select,.confirma textarea{width:100%;box-sizing:border-box;border:1px solid rgba(246,230,216,.9);border-radius:12px;background:rgba(248,239,230,.96);color:var(--tinta);font:inherit;font-size:1rem;padding:12px 14px}
+.confirma textarea{min-height:76px;resize:vertical}
+.confirma form .btn{width:100%;margin-top:6px}
+.confirma .nota{font-size:.82rem;opacity:.9;margin:16px 0 0;text-align:center;line-height:1.5}
+.confirma .err{color:#ffe3d6;font-size:.85rem;text-align:center;margin:10px 0 0;min-height:1.2em}
+.confirma .sub{font-size:.85rem;font-style:italic;opacity:.92;margin:4px 0 0;line-height:1.4}
+.confirma .solo-si[hidden]{display:none}
+</style>
+<section class="confirma" aria-label="Confirmá tu asistencia">
+  <img class="deco e1" src="img/vid_esq_crema.png" alt="">
+  <img class="deco e2" src="img/vid_esq_crema.png" alt="">
+  <form id="rsvp" novalidate>
+    <fieldset><legend>¿Contamos con vos?</legend>
+      <label class="op"><input type="radio" name="asiste" value="si"> Sí, confirmo</label>
+      <label class="op"><input type="radio" name="asiste" value="no"> Lamentablemente no puedo asistir</label>
+    </fieldset>
+    <div class="campo"><label class="t" for="nom">Nombre y apellido</label><input class="tx" id="nom" type="text" autocomplete="name" style="margin-bottom:18px"></div>
+    <fieldset><legend>¿Necesitás traslado?</legend>
+      <label class="op"><input type="radio" name="micro" value="Sí"> Sí, por favor</label>
+      <label class="op"><input type="radio" name="micro" value="No"> No, gracias</label>
+      <p class="sub">Si lo necesitás, nos comunicaremos con vos para contarte cómo va a ser.</p>
+    </fieldset>
+    <div class="campo"><label class="t" for="nota">Algo que tengamos que saber</label><textarea id="nota" style="margin-bottom:18px"></textarea></div>
+    <button class="btn" type="submit">Enviar por WhatsApp</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+  <p class="nota">Vamos a tener en cuenta a quienes nos confirmen. Si no recibimos tu confirmación, entenderemos que no vas a poder acompañarnos.</p>
+  <p class="limite"><span>Fecha límite</span>21 de diciembre</p>
+</section>
+
+<!-- 7. CIERRE -->
+<style>
+.cierre{position:relative;color:var(--crema);text-align:center;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:34px 26px 36px;overflow:hidden;background:#7a4a43}
+.cierre>img.fondo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 26%}
+.cierre::after{content:"";position:absolute;inset:0;background:rgba(122,62,58,.82)}
+.cierre>*:not(img.fondo){position:relative;z-index:2}
+.cierre .mono{width:64px;margin:0 auto 8px}
+.cierre .nombres-cierre{font-family:var(--display);font-style:italic;font-size:1.8rem;line-height:1.1}
+</style>
+<footer class="cierre">
+  <img class="fondo" src="img/foto2.jpg" alt="Jessica sonriendo" width="960" height="1200" loading="lazy">
+  <img class="mono" src="img/monograma_crema.svg" alt="Monograma J y B" width="112" height="109">
+  <p class="nombres-cierre">Brandon y Jessica</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var WA="5491130275928";
+  var f=document.getElementById('rsvp'),er=document.getElementById('err');
+  function v(n){var e=f.querySelector('input[name='+n+']:checked');return e?e.value:''}
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nom=document.getElementById('nom').value.trim(),a=v('asiste');
+    if(!a||!nom){er.textContent='Completá si venís y tu nombre y apellido.';return}
+    er.textContent='';
+    var m=['Hola! Soy '+nom+'.'];
+    if(a==='si'){
+      m.push('Confirmo mi asistencia.');
+    }else m.push('Lamentablemente no puedo asistir.');
+    if(v('micro'))m.push('¿Necesito traslado?: '+v('micro')+'.');
+    var n=document.getElementById('nota').value.trim(); if(n)m.push('Aclaración: '+n);
+    window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(m.join('\n')),'_blank','noopener');
+  });
+})();
+</script>
+</body>
+</html>

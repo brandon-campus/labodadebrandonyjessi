@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import foto1 from '../assets/foto1.jpg';
+import foto2 from '../assets/sonrisa-jardin.png';
+import foto3 from '../assets/foto3.jpg';
+import civil from '../assets/civil_ov.webp';
+import iglesia from '../assets/iglesia_ov.webp';
+import celebracion from '../assets/celebracion_ov.webp';
+import { eventos } from '../data/boda';
+
+const fotosCarrusel = [foto1, foto2, foto3];
+const ilustraciones = {
+  civil: { src: civil, alt: 'Registro Civil Central' },
+  ceremonia: { src: iglesia, alt: 'Iglesia' },
+  celebracion: { src: celebracion, alt: 'Chacra Los Pinos' },
+};
+---
+<section aria-labelledby="itin-t">
+  <h2 id="itin-t" class="sr">Nuestro día</h2>
+  <div class="banda" role="img" aria-label="Fotos de Brandon y Jessica que se van pasando solas">
+    {fotosCarrusel.map((f, i) => (
+      <Image class="sl" src={f} alt="" widths={[480, 960]} sizes="(max-width: 480px) 100vw, 480px" loading={i === 0 ? 'eager' : 'lazy'} />
+    ))}
+  </div>
+  <div class="itinerario">
+    <ol class="linea">
+      {eventos.map((e) => (
+        <li class="paso">
+          <div class="ico"><Image src={ilustraciones[e.id].src} alt={ilustraciones[e.id].alt} width={232} height={150} densities={[1, 2, 3]} style="width:232px;height:150px" /></div>
+          <p class="caps">{e.nombre}</p>
+          <p class="dia">{e.dia}</p>
+          <p class="hora">{e.hora}</p>
+          <p class="lugar">{e.lugar}</p>
+          <p class="dir">{e.direccion}</p>
+          <a class="mapa" href={e.mapa} target="_blank" rel="noopener">Ver en el mapa</a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style is:global>
+.banda{position:relative;aspect-ratio:4/5;overflow:hidden;background:#6b4a40}
+.banda .sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:pasar 9s infinite}
+.banda .sl:nth-of-type(1){animation-delay:-.6s;object-position:50% 25%}
+/* Foto horizontal: encuadre para que se vean Jessica y Brandon */
+.banda .sl:nth-of-type(2){animation-delay:2.4s;object-position:60% 30%}
+.banda .sl:nth-of-type(3){animation-delay:5.4s;object-position:50% 30%}
+@keyframes pasar{0%{opacity:0}7%{opacity:1}33%{opacity:1}40%{opacity:0}100%{opacity:0}}
+.banda::after{content:"";position:absolute;inset:14px;border:1px solid rgba(246,230,216,.75);pointer-events:none;z-index:2}
+.itinerario{--fondo:#efd8cf;position:relative;padding:52px 26px 44px;background:var(--fondo) url("/img/fondo_rosa.jpg") center top/100% auto repeat-y}
+.linea{position:relative;list-style:none;display:flex;flex-direction:column;gap:6px}
+.paso{position:relative;text-align:center;padding:0 8px 34px}
+.paso:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:2px;height:30px;border-left:1px dashed rgba(178,99,95,.7)}
+.paso .ico{position:relative;z-index:1;width:232px;height:150px;margin:0 auto 16px;border-radius:50%;overflow:hidden;background:transparent;border:1px solid rgba(178,99,95,.6);box-shadow:0 0 0 5px var(--fondo),0 0 0 6px rgba(178,99,95,.35);display:grid;place-items:center}
+.paso .ico img{display:block;max-width:none;height:auto}
+.paso .caps{font-size:.97rem;letter-spacing:.24em}
+.paso .dia{font-family:var(--display);font-style:italic;font-size:1.7rem;line-height:1.15;color:var(--tinta);margin-top:8px}
+.paso .hora{font-size:.8rem;letter-spacing:.22em;text-transform:uppercase;color:var(--terracota);margin-top:6px}
+.paso .lugar{font-weight:700;font-size:.98rem;margin-top:14px}
+.paso .dir{font-size:.9rem;opacity:.88}
+.paso a.mapa{display:inline-block;margin-top:10px;padding:5px 13px;border:1px solid var(--terracota);border-radius:999px;color:var(--terracota);text-decoration:none;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;background:rgba(252,246,240,.85);transition:background .2s,color .2s}
+.paso a.mapa:hover{background:var(--terracota);color:var(--crema)}
+</style>

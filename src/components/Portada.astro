@@ -1,0 +1,40 @@
+---
+import { Image } from 'astro:assets';
+import portada from '../assets/portada.jpg';
+import { eventos, linkCalendario } from '../data/boda';
+---
+<header class="hero">
+  <Image class="foto" src={portada} alt="Brandon y Jessica sentados en una escalera de piedra, sonriendo" widths={[480, 960, 1200]} sizes="(max-width: 480px) 100vw, 480px" loading="eager" fetchpriority="high" />
+  <div class="top"><p class="caps">¡Nos casamos!</p></div>
+  <details class="cal">
+    <summary><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Guardar en calendario</summary>
+    <div class="cal-menu">
+      {eventos.map((e) => (
+        <a href={linkCalendario(e)} target="_blank" rel="noopener"><b>{e.nombre}</b><span>{e.dia} · {e.hora}</span></a>
+      ))}
+    </div>
+  </details>
+  <h1 class="nombres"><img src="/img/nombres_crema.svg" alt="Brandon y Jessica" width="623" height="439"></h1>
+  <p class="fecha"><span>16</span><span>enero</span><span>2027</span></p>
+</header>
+
+<style is:global>
+.hero{position:relative;aspect-ratio:3/5;background:#5b4a3f;color:var(--crema)}
+.hero>img.foto{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,36,30,.55) 0,rgba(60,36,30,0) 22%,rgba(60,36,30,0) 38%,rgba(96,48,44,.78) 74%,rgba(110,54,50,.92) 100%)}
+.hero .top{position:absolute;z-index:2;top:7%;left:0;right:0;text-align:center}
+.hero .top .caps{color:var(--crema);font-size:.76rem;letter-spacing:.34em}
+.cal{position:absolute;z-index:3;bottom:3.2%;left:50%;transform:translateX(-50%);width:max-content;max-width:92%;text-align:center}
+.cal summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;gap:.55em;padding:.55em 1.2em;border:1px solid rgba(246,230,216,.75);border-radius:999px;background:rgba(96,48,44,.38);backdrop-filter:blur(3px);color:var(--crema);font-size:.7rem;letter-spacing:.2em;text-transform:uppercase}
+.cal summary::-webkit-details-marker{display:none}
+.cal summary svg{width:1.3em;height:1.3em;fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round}
+.cal-menu{position:absolute;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);width:max-content;max-width:86vw;background:rgba(248,239,230,.96);border-radius:14px;padding:6px;box-shadow:0 8px 24px rgba(60,30,26,.35)}
+.cal-menu a{display:block;padding:.6em 1.2em;color:var(--tinta);text-decoration:none;border-radius:10px}
+.cal-menu a+a{border-top:1px solid rgba(178,99,95,.25)}
+.cal-menu b{display:block;font-weight:600;font-size:.8rem;letter-spacing:.2em;text-transform:uppercase;color:var(--terracota-oscuro)}
+.cal-menu span{font-size:.9rem;font-style:italic}
+.hero .nombres{position:absolute;z-index:2;left:50%;bottom:16.5%;width:76%;transform:translateX(-50%);filter:drop-shadow(0 2px 14px rgba(70,30,26,.45))}
+.hero .fecha{position:absolute;z-index:2;left:0;right:0;bottom:10.5%;text-align:center;font-size:.82rem;letter-spacing:.3em;text-transform:uppercase}
+.hero .fecha span{display:inline-block;padding:0 .9em}
+.hero .fecha span+span{border-left:1px solid rgba(246,230,216,.6)}
+</style>

@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import look1 from '../assets/look1.webp';
+import look2 from '../assets/look2.webp';
+import look3 from '../assets/look3.webp';
+import look4 from '../assets/look4.webp';
+
+const grupos = [
+  {
+    titulo: 'Ellos',
+    looks: [
+      { src: look1, alt: 'Hombre con saco beige, camisa blanca, pantalón beige y zapatos marrones', texto: 'Camisa, pantalón de vestir, saco y zapatos de vestir. Corbata opcional' },
+      { src: look3, alt: 'Hombre con camisa celeste, pantalón beige y zapatos marrones', texto: 'Camisa, pantalón de vestir y zapatos de vestir. Corbata opcional' },
+    ],
+  },
+  {
+    titulo: 'Ellas',
+    looks: [
+      { src: look2, alt: 'Mujer con vestido celeste hasta la rodilla y sandalias de taco ancho', texto: 'Vestido sin brillos pero elegante' },
+      { src: look4, alt: 'Mujer con vestido rosa suelto y sandalias de taco ancho', texto: 'No usar color blanco, beige o similares (están reservados solo para la novia)' },
+    ],
+  },
+];
+---
+<section class="vestimenta" aria-labelledby="vest-t">
+  <img class="div" src="/img/divisor.png" alt="" width="409" height="111">
+  <h2 id="vest-t">Dress code</h2>
+  <p class="tag">Elegante</p>
+  {grupos.map((g) => (
+    <div class="grupo">
+      <h3>{g.titulo}</h3>
+      <div class="looks">
+        {g.looks.map((l) => (
+          <figure class="look"><div class="ilus"><Image src={l.src} alt={l.alt} /></div><p>{l.texto}</p></figure>
+        ))}
+      </div>
+    </div>
+  ))}
+</section>
+
+<style is:global>
+.vestimenta{position:relative;background:#fcf8f3;padding:46px 22px 58px;text-align:center}
+.vestimenta .div{display:block;margin:0 auto 22px;width:210px;height:auto}
+.vestimenta .tag{display:inline-block;margin:6px 0 30px;padding:6px 16px;border:1px solid rgba(178,99,95,.6);border-radius:999px;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--terracota)}
+.grupo+.grupo{margin-top:34px}
+.grupo h3{font-family:var(--display);font-style:italic;font-size:1.7rem;color:var(--tinta);margin-bottom:14px;display:flex;align-items:center;gap:12px;justify-content:center}
+.grupo h3::before,.grupo h3::after{content:"";height:1px;width:42px;background:rgba(178,99,95,.5)}
+.looks{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.look{position:relative;background:#f9efe8;border:1px solid rgba(178,99,95,.4);border-radius:90px 90px 6px 6px;padding:26px 12px 18px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:12px;min-height:150px}
+.look::before{content:"";position:absolute;inset:4px;border:1px solid rgba(178,99,95,.22);border-radius:86px 86px 3px 3px;pointer-events:none}
+.look .ilus{width:100%;display:flex;justify-content:center}
+.look .ilus img{height:250px;width:auto;max-width:100%;object-fit:contain}
+.look p{font-family:var(--display);font-style:italic;font-size:1.12rem;line-height:1.3;max-width:16ch}
+</style>
