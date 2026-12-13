@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Cormorant Garamond";font-style:italic;font-weight:500;src:url("file:///C:/Users/dell/BrandonyJessica/node_modules/@fontsource/cormorant-garamond/files/cormorant-garamond-latin-500-italic.woff2")}
+@font-face{font-family:"Libre Caslon Text";font-weight:400;src:url("file:///C:/Users/dell/BrandonyJessica/node_modules/@fontsource/libre-caslon-text/files/libre-caslon-text-latin-400-normal.woff2")}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1200px;height:630px;overflow:hidden}
+.card{position:relative;width:1200px;height:630px;display:grid;grid-template-columns:560px 640px;background:#f8efe6 url("file:///C:/Users/dell/BrandonyJessica/public/img/papel.jpg") center/900px auto;font-family:"Libre Caslon Text",serif;color:#4a3d39}
+.panel{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px 50px}
+.mono{width:92px;margin-bottom:18px}
+.caps{font-size:16px;letter-spacing:.42em;text-transform:uppercase;color:#b2635f;margin-bottom:10px}
+.nombres{font-family:"Cormorant Garamond",serif;font-style:italic;font-weight:500;font-size:84px;line-height:.98;color:#b2635f}
+.nombres span{display:block;font-size:56px;line-height:1.1}
+.linea{width:120px;height:1px;background:rgba(178,99,95,.55);margin:22px 0 18px;position:relative}
+.linea::after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;border:1px solid rgba(178,99,95,.8);background:#f8efe6;transform:translate(-50%,-50%) rotate(45deg)}
+.fecha{font-size:18px;letter-spacing:.32em;text-transform:uppercase}
+.fecha span{display:inline-block;padding:0 14px}
+.fecha span+span{border-left:1px solid rgba(178,99,95,.6)}
+.rosas{position:absolute;width:122px;left:4px;bottom:4px;transform:scaleY(-1);opacity:.85}
+.rosas.t{top:4px;bottom:auto;transform:none}
+.foto{position:relative;overflow:hidden}
+.foto img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;transform:scale(1.28);transform-origin:70% 22%}
+.foto::after{content:"";position:absolute;inset:0;box-shadow:inset 18px 0 30px -18px rgba(90,46,40,.35)}
+.marco{position:absolute;inset:18px;border:1.5px solid rgba(178,99,95,.6);pointer-events:none}
+.marco::before{content:"";position:absolute;inset:5px;border:1px solid rgba(178,99,95,.3)}
+.marco-foto{position:absolute;top:30px;bottom:30px;right:30px;width:598px;border:1.5px solid rgba(246,230,216,.8)}
+</style></head>
+<body>
+<div class="card">
+  <div class="panel">
+    <img class="rosas t" src="file:///C:/Users/dell/BrandonyJessica/public/img/esq_rosas.png">
+    <img class="rosas" src="file:///C:/Users/dell/BrandonyJessica/public/img/esq_rosas.png">
+    <img class="mono" src="file:///C:/Users/dell/BrandonyJessica/public/img/monograma_terracota.svg">
+    <p class="caps">¡Nos casamos!</p>
+    <p class="nombres">Brandon<span>y</span>Jessica</p>
+    <div class="linea"></div>
+    <p class="fecha"><span>16</span><span>enero</span><span>2027</span></p>
+  </div>
+  <div class="foto"><img src="file:///C:/Users/dell/BrandonyJessica/src/assets/portada.jpg"></div>
+  <div class="marco"></div>
+</div>
+</body></html>

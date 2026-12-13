@@ -9,7 +9,7 @@
     ['.cuenta > h2, .cuenta > .cuenta-pie', 0.5],
     ['.unidad', 0.12],
     ['.banda', 0],
-    ['.paso > *', 0.08],
+    ['.paso', 0],
     ['.vestimenta > h2, .vestimenta > .tag', 0.12],
     ['.grupo h3', 0],
     ['.look', 0.15],
@@ -68,8 +68,11 @@
   .revela.visible{opacity:1;transform:none}
 
   /* La línea punteada entre Civil, Ceremonia y Celebración se dibuja hacia abajo */
-  .paso:not(:last-child)::after{transform:scaleY(0);transform-origin:top;transition:transform .9s ease .5s}
-  .paso:has(> .mapa.visible)::after{transform:scaleY(1)}
+  .paso:not(:last-child)::after{transform:scaleY(0);transform-origin:top;transition:transform .9s ease .7s}
+  .paso.visible::after{transform:scaleY(1)}
+  /* Cada evento entra como un solo bloque, con un movimiento mínimo */
+  .paso.revela{transform:translateY(8px)}
+  .paso.revela.visible{transform:none}
 
   /* --- Adornos que florecen --- */
   /* Orquídeas: se abren desde el centro; después aparece el monograma */
